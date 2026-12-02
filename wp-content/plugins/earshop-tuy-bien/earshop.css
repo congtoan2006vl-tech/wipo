@@ -1,0 +1,2548 @@
+/* EarShop – giao diện cửa hàng theo bố cục CellphoneS, màu thương hiệu EarShop */
+:root {
+	--es-orange: #C55523;
+	--es-orange-dark: #A8441A;
+	--es-teal: #0AA9B8;
+	--es-text: #1B1B1B;
+	--es-muted: #707070;
+	--es-line: #E6E6E6;
+}
+
+/* ---------- Lưới sản phẩm: thẻ cao bằng nhau, nút luôn nằm dưới cùng ---------- */
+.woocommerce ul.products {
+	display: flex !important;
+	flex-wrap: wrap;
+	gap: 16px;
+}
+.woocommerce ul.products::before,
+.woocommerce ul.products::after { display: none !important; }
+
+.woocommerce ul.products li.product,
+.woocommerce-page ul.products li.product {
+	display: flex !important;
+	flex-direction: column;
+	float: none !important;
+	width: calc((100% - 48px) / 4) !important;
+	margin: 0 !important;
+	padding: 12px 12px 14px !important;
+	border-radius: 14px !important;
+	box-shadow: 0 1px 8px rgba(0, 0, 0, .12) !important;
+	scale: 1 !important;
+	position: relative;
+	transition: box-shadow .2s ease, transform .2s ease;
+}
+.woocommerce ul.products li.product:hover {
+	box-shadow: 0 6px 18px rgba(0, 0, 0, .16) !important;
+	transform: translateY(-2px);
+}
+.woocommerce ul.products li.product a.woocommerce-LoopProduct-link {
+	display: flex;
+	flex-direction: column;
+	flex: 1 1 auto;
+	text-decoration: none;
+}
+.woocommerce ul.products li.product a img {
+	width: 74% !important;
+	max-width: 180px;
+	aspect-ratio: 1 / 1;
+	object-fit: contain;
+	align-self: center;
+	margin: 6px auto 12px !important;
+	box-shadow: none !important;
+}
+.woocommerce ul.products li.product .woocommerce-loop-product__title {
+	font-size: 15px !important;
+	font-weight: 700 !important;
+	line-height: 1.4 !important;
+	color: var(--es-text);
+	padding: 0 !important;
+	margin: 0 0 8px !important;
+	display: -webkit-box;
+	-webkit-line-clamp: 3;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	min-height: calc(1.4em * 3);
+}
+.woocommerce ul.products li.product .price {
+	display: flex !important;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 4px 8px;
+	margin: auto 0 12px !important;
+}
+.woocommerce ul.products li.product .price ins,
+.woocommerce ul.products li.product .price > .amount {
+	order: 1;
+	color: var(--es-orange) !important;
+	font-size: 17px;
+	font-weight: 800;
+	text-decoration: none !important;
+	background: none !important;
+}
+.woocommerce ul.products li.product .price del {
+	order: 2;
+	color: var(--es-muted) !important;
+	font-size: 13px;
+	font-weight: 500;
+	opacity: 1 !important;
+}
+
+/* Nút "Mua ngay": rộng hết thẻ, cùng một hàng ở mọi thẻ */
+.woocommerce ul.products li.product .button,
+.woocommerce ul.products li.product a.add_to_cart_button {
+	display: block !important;
+	width: 100% !important;
+	margin: 0 !important;
+	padding: 10px 12px !important;
+	text-align: center !important;
+	font-size: 15px !important;
+	font-weight: 700 !important;
+	line-height: 1.2 !important;
+	color: #fff !important;
+	background: var(--es-orange) !important;
+	border: 0 !important;
+	border-radius: 10px !important;
+	box-shadow: none !important;
+	position: static !important;
+}
+.woocommerce ul.products li.product .button:hover {
+	background: var(--es-orange-dark) !important;
+}
+
+/* Nhãn "Giảm X%" góc trái trên giống CellphoneS */
+.woocommerce span.onsale,
+.woocommerce ul.products li.product .onsale {
+	top: 10px !important;
+	left: 10px !important;
+	right: auto !important;
+	margin: 0 !important;
+	min-width: 0 !important;
+	min-height: 0 !important;
+	padding: 4px 10px !important;
+	line-height: 1.3 !important;
+	font-size: 12px !important;
+	font-weight: 700 !important;
+	color: #fff !important;
+	background: #D7261E !important;
+	border-radius: 8px !important;
+	z-index: 3;
+}
+
+@media (max-width: 991px) {
+	.woocommerce ul.products li.product,
+	.woocommerce-page ul.products li.product { width: calc((100% - 16px) / 2) !important; }
+}
+
+/* ---------- Trang chi tiết sản phẩm ---------- */
+.single-product div.product .woocommerce-product-gallery {
+	border: 1px solid var(--es-line);
+	border-radius: 14px;
+	padding: 12px;
+	background: #fff;
+}
+.single-product div.product .woocommerce-product-gallery .flex-viewport {
+	border-radius: 10px;
+	margin-bottom: 12px;
+}
+.single-product div.product div.images img {
+	object-fit: contain;
+	background: #fff;
+}
+/* Dải ảnh nhỏ bên dưới ảnh lớn */
+.woocommerce div.product div.images .flex-control-thumbs {
+	display: flex !important;
+	gap: 8px;
+	overflow-x: auto;
+	padding: 2px !important;
+}
+.woocommerce div.product div.images .flex-control-thumbs li {
+	flex: 0 0 72px;
+	width: 72px !important;
+	margin: 0 !important;
+	float: none !important;
+}
+.woocommerce div.product div.images .flex-control-thumbs li img {
+	width: 72px;
+	height: 72px;
+	object-fit: contain;
+	border: 1px solid var(--es-line);
+	border-radius: 8px;
+	opacity: .7;
+	padding: 3px;
+	background: #fff;
+}
+.woocommerce div.product div.images .flex-control-thumbs li img.flex-active,
+.woocommerce div.product div.images .flex-control-thumbs li img:hover {
+	border-color: var(--es-orange);
+	opacity: 1;
+}
+.woocommerce div.product div.images .woocommerce-product-gallery__trigger {
+	top: 22px;
+	right: 22px;
+	z-index: 5;
+}
+
+.single-product div.product .product_title {
+	font-size: 26px;
+	font-weight: 800;
+	line-height: 1.3;
+	color: var(--es-text);
+	margin-bottom: 14px;
+}
+.earshop-price-box {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 6px 14px;
+	padding: 16px 18px;
+	margin: 0 0 16px;
+	border: 1px solid #F3C7B3;
+	border-radius: 12px;
+	background: #FFF6F1;
+}
+.earshop-price-now,
+.earshop-price-now .amount {
+	font-size: 28px;
+	font-weight: 800;
+	color: var(--es-orange);
+}
+.earshop-price-old,
+.earshop-price-old .amount {
+	font-size: 16px;
+	color: var(--es-muted);
+	text-decoration: line-through;
+}
+.earshop-price-save {
+	font-size: 13px;
+	font-weight: 700;
+	color: #fff;
+	background: #D7261E;
+	padding: 3px 10px;
+	border-radius: 20px;
+}
+.earshop-price-save .amount { color: #fff; }
+.earshop-commit {
+	list-style: none;
+	margin: 0 0 16px !important;
+	padding: 0 !important;
+	display: grid;
+	gap: 6px;
+}
+.earshop-commit li {
+	position: relative;
+	padding-left: 24px;
+	font-size: 14px;
+}
+.earshop-commit li::before {
+	content: "✓";
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 17px;
+	height: 17px;
+	line-height: 17px;
+	text-align: center;
+	font-size: 11px;
+	font-weight: 800;
+	color: #fff;
+	background: var(--es-teal);
+	border-radius: 50%;
+}
+.single-product div.product .woocommerce-product-details__short-description {
+	border: 1px solid var(--es-line);
+	border-radius: 12px;
+	padding: 14px 16px;
+	margin-bottom: 16px;
+	background: #fff;
+}
+.single-product div.product form.cart {
+	display: flex;
+	gap: 10px;
+	align-items: stretch;
+}
+.single-product div.product form.cart .quantity .qty {
+	height: 52px;
+	width: 70px;
+	border-radius: 10px;
+}
+.single-product div.product form.cart .single_add_to_cart_button {
+	flex: 1 1 auto;
+	height: 52px;
+	font-size: 18px !important;
+	font-weight: 800 !important;
+	color: #fff !important;
+	background: var(--es-orange) !important;
+	border-radius: 10px !important;
+	text-transform: uppercase;
+}
+.single-product div.product form.cart .single_add_to_cart_button:hover {
+	background: var(--es-orange-dark) !important;
+}
+
+/* Bảng thông số kỹ thuật trong mô tả */
+table.earshop-specs {
+	width: 100%;
+	border-collapse: collapse;
+	border: 1px solid var(--es-line);
+	border-radius: 10px;
+	overflow: hidden;
+	margin: 10px 0 20px;
+}
+table.earshop-specs th,
+table.earshop-specs td {
+	padding: 10px 14px;
+	border-bottom: 1px solid var(--es-line);
+	text-align: left;
+	vertical-align: top;
+	font-size: 14px;
+}
+table.earshop-specs tr:nth-child(odd) { background: #F7F7F7; }
+table.earshop-specs th { width: 34%; font-weight: 700; }
+
+/* ---------- Sửa thêm ---------- */
+.woocommerce ul.products li.product .price ins .amount,
+.woocommerce ul.products li.product .price > .amount,
+.woocommerce ul.products li.product .price > .woocommerce-Price-amount {
+	color: var(--es-orange) !important;
+	font-weight: 800;
+}
+.woocommerce ul.products li.product .price del .amount { color: var(--es-muted) !important; }
+.woocommerce .price .amount,
+.earshop-price-box .amount { text-decoration: none !important; }
+.earshop-price-save .amount,
+.earshop-price-save bdi { color: #fff !important; }
+.earshop-price-now .amount { color: var(--es-orange) !important; }
+.earshop-price-old .amount { color: var(--es-muted) !important; text-decoration: line-through !important; }
+.woocommerce div.product div.images .flex-control-thumbs li img {
+	width: 72px !important;
+	height: 72px !important;
+	max-width: none !important;
+}
+/* Ẩn ô trống (wishlist) trên header khi không cài plugin wishlist */
+.header-details .header-wislist { display: none !important; }
+
+/* ======================= Bản sửa 4 lỗi trang chi tiết ======================= */
+
+/* Font tiếng Việt rõ chữ, đủ dấu, không bị cắt đuôi chữ g/y/p */
+.woocommerce-page #content-wrap,
+.woocommerce-page #content-wrap h1,
+.woocommerce-page #content-wrap h2,
+.woocommerce-page #content-wrap h3,
+.woocommerce-page #content-wrap h4,
+.woocommerce-page #content-wrap p,
+.woocommerce-page #content-wrap li,
+.woocommerce-page #content-wrap td,
+.woocommerce-page #content-wrap th,
+.woocommerce-page #content-wrap label,
+.woocommerce-page #content-wrap .button,
+.woocommerce-page #content-wrap .price,
+.woocommerce-page #content-wrap .amount,
+.woocommerce-page #content-wrap .woocommerce-loop-product__title,
+.woocommerce-page #content-wrap .woocommerce-result-count,
+.woocommerce-page #content-wrap .woocommerce-breadcrumb {
+	font-family: "Be Vietnam Pro", Arial, sans-serif !important;
+	font-variant-numeric: lining-nums;
+}
+.woocommerce-page #content-wrap h1,
+.woocommerce-page #content-wrap h2,
+.woocommerce-page #content-wrap h3 {
+	line-height: 1.4 !important;
+	padding-bottom: 2px;
+	overflow: visible;
+}
+
+/* ---- 1. Ảnh sản phẩm: tĩnh, căn giữa, cố định trong khung ---- */
+.single-product div.product div.images {
+	width: 48% !important;
+}
+.single-product div.product .woocommerce-product-gallery {
+	opacity: 1 !important;
+	padding: 16px !important;
+}
+.single-product div.product .woocommerce-product-gallery .flex-viewport,
+.single-product div.product .woocommerce-product-gallery__wrapper {
+	background: #fff;
+}
+.single-product div.product .woocommerce-product-gallery__image {
+	display: flex !important;
+	align-items: center;
+	justify-content: center;
+	aspect-ratio: 1 / 1;
+	background: #fff;
+}
+.single-product div.product .woocommerce-product-gallery__image img,
+.single-product div.product div.images .woocommerce-product-gallery__image img {
+	width: auto !important;
+	max-width: 100% !important;
+	max-height: 100% !important;
+	height: auto !important;
+	margin: 0 auto !important;
+	object-fit: contain;
+	cursor: default;
+}
+.single-product div.product .woocommerce-product-gallery__trigger,
+.single-product div.product .zoomImg { display: none !important; }
+
+/* Dải ảnh nhỏ: căn giữa, xuống dòng, không thanh cuộn */
+.woocommerce div.product div.images .flex-control-thumbs {
+	flex-wrap: wrap;
+	justify-content: center;
+	overflow: visible !important;
+	margin-top: 4px !important;
+}
+.woocommerce div.product div.images .flex-control-thumbs li {
+	flex: 0 0 64px;
+	width: 64px !important;
+}
+.woocommerce div.product div.images .flex-control-thumbs li img {
+	width: 64px !important;
+	height: 64px !important;
+	cursor: pointer;
+}
+
+/* ---- 2. Mô tả: ảnh vừa phải, căn giữa ---- */
+.earshop-section {
+	clear: both;
+	background: #fff;
+	border: 1px solid var(--es-line);
+	border-radius: 14px;
+	padding: 24px 28px;
+	margin: 30px 0 0;
+}
+.earshop-section-title {
+	font-size: 22px !important;
+	font-weight: 800 !important;
+	margin: 0 0 14px !important;
+	color: var(--es-text);
+}
+.earshop-description p {
+	font-size: 16px;
+	line-height: 1.75;
+	color: #333;
+}
+.earshop-description h3 {
+	font-size: 19px !important;
+	font-weight: 700 !important;
+	margin: 22px 0 10px !important;
+}
+.earshop-description img,
+.single-product .woocommerce-Tabs-panel--description img {
+	display: block;
+	width: auto !important;
+	max-width: min(100%, 420px) !important;
+	height: auto !important;
+	margin: 18px auto !important;
+	border-radius: 12px;
+}
+
+/* ---- 3. Đánh giá ngay dưới mô tả, cùng trang ---- */
+.earshop-reviews #reviews h2,
+.earshop-reviews .woocommerce-Reviews-title {
+	font-size: 22px !important;
+	font-weight: 800 !important;
+	margin: 0 0 10px !important;
+}
+.earshop-reviews #reply-title,
+.earshop-reviews .comment-reply-title {
+	display: block;
+	font-size: 17px !important;
+	font-weight: 700 !important;
+	line-height: 1.5 !important;
+	margin: 14px 0 8px !important;
+}
+.earshop-reviews textarea {
+	width: 100%;
+	min-height: 110px;
+	border: 1px solid var(--es-line);
+	border-radius: 10px;
+	padding: 10px 12px;
+}
+.earshop-reviews .form-submit input#submit {
+	background: var(--es-orange) !important;
+	color: #fff !important;
+	border-radius: 10px !important;
+	padding: 10px 26px !important;
+	font-weight: 700 !important;
+}
+.woocommerce .related.products,
+.woocommerce .upsells.products { clear: both; padding-top: 30px; }
+
+/* ---- 4. Giá giảm và giá gốc luôn trên cùng một hàng ---- */
+.woocommerce ul.products li.product .price {
+	flex-wrap: nowrap !important;
+	white-space: nowrap;
+	gap: 8px !important;
+}
+.woocommerce ul.products li.product .price ins,
+.woocommerce ul.products li.product .price ins .amount,
+.woocommerce ul.products li.product .price > .amount {
+	font-size: 16px !important;
+}
+.woocommerce ul.products li.product .price del,
+.woocommerce ul.products li.product .price del .amount {
+	font-size: 12.5px !important;
+}
+.earshop-price-box { flex-wrap: nowrap; }
+.earshop-price-box .earshop-price-save { margin-left: auto; white-space: nowrap; }
+.earshop-price-now, .earshop-price-old { white-space: nowrap; }
+
+/* ---- Điện thoại / máy tính bảng ---- */
+@media (max-width: 767px) {
+	.single-product div.product div.images,
+	.single-product div.product div.summary { width: 100% !important; float: none !important; }
+	.earshop-price-box { flex-wrap: wrap; }
+	.earshop-price-now, .earshop-price-now .amount { font-size: 24px; }
+	.earshop-section { padding: 18px 16px; }
+	.woocommerce ul.products li.product .price ins .amount { font-size: 15px !important; }
+}
+.woocommerce .related.products > h2,
+.woocommerce .upsells.products > h2 {
+	font-family: "Be Vietnam Pro", Arial, sans-serif !important;
+	font-size: 22px !important;
+	font-weight: 800 !important;
+	line-height: 1.4 !important;
+}
+
+/* ======================= Khung ảnh nằm ngang kiểu CellphoneS ======================= */
+.single-product div.product .woocommerce-product-gallery {
+	padding: 0 !important;
+	border: 0 !important;
+	background: transparent !important;
+}
+.single-product div.product .woocommerce-product-gallery .flex-viewport {
+	border: 1px solid var(--es-line);
+	border-radius: 14px;
+	background: #fff;
+	margin-bottom: 10px;
+}
+.single-product div.product .woocommerce-product-gallery__image {
+	aspect-ratio: 16 / 9 !important;
+	padding: 14px;
+}
+.single-product div.product .woocommerce-product-gallery__image img,
+.single-product div.product div.images .woocommerce-product-gallery__image img {
+	max-height: 100% !important;
+	max-width: 100% !important;
+	width: auto !important;
+	height: 100% !important;
+	object-fit: contain !important;
+}
+.single-product div.product span.onsale { top: 10px !important; left: 10px !important; }
+
+/* Dải ảnh nhỏ: một hàng, vuốt ngang khi nhiều ảnh */
+.woocommerce div.product div.images .flex-control-thumbs {
+	flex-wrap: nowrap !important;
+	justify-content: flex-start !important;
+	overflow-x: auto !important;
+	scrollbar-width: none;
+	gap: 6px !important;
+	padding: 2px !important;
+}
+.woocommerce div.product div.images .flex-control-thumbs::-webkit-scrollbar { display: none; }
+.woocommerce div.product div.images .flex-control-thumbs li {
+	flex: 0 0 56px !important;
+	width: 56px !important;
+}
+.woocommerce div.product div.images .flex-control-thumbs li img {
+	width: 56px !important;
+	height: 56px !important;
+	border-radius: 10px !important;
+}
+
+/* ======================= Thanh "Sắp xếp theo" ======================= */
+.earshop-sort {
+	clear: both;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin: 0 0 22px;
+}
+.earshop-sort-title {
+	font-size: 22px;
+	font-weight: 800;
+	color: var(--es-text);
+	margin: 0;
+}
+.earshop-sort-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.earshop-sort-list a {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	padding: 9px 16px;
+	font-size: 15px;
+	font-weight: 500;
+	color: #333 !important;
+	text-decoration: none !important;
+	background: #F2F2F2;
+	border: 1px solid transparent;
+	border-radius: 999px;
+	transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+.earshop-sort-list a:hover { background: #E9E9E9; }
+.earshop-sort-list a.is-active {
+	color: var(--es-orange) !important;
+	background: #FFF3EC;
+	border-color: var(--es-orange);
+	font-weight: 700;
+}
+.earshop-sort-list svg { width: 17px; height: 17px; flex: 0 0 auto; }
+.woocommerce .woocommerce-ordering,
+.woocommerce .woocommerce-result-count { display: none !important; }
+
+@media (max-width: 767px) {
+	.single-product div.product .woocommerce-product-gallery__image { aspect-ratio: 4 / 3 !important; }
+	.earshop-sort-title { font-size: 19px; }
+	.earshop-sort-list { gap: 8px; }
+	.earshop-sort-list a { padding: 7px 12px; font-size: 14px; }
+}
+
+/* ======================= Các trang (Giới thiệu, Liên hệ, Chính sách) kiểu CellphoneS ======================= */
+body.page:not(.home) .box-image .single-page-img,
+body.page:not(.home) .box-image .single-page-img:after { height: 150px !important; }
+body.page:not(.home) .box-image { height: 150px; overflow: hidden; }
+body.page:not(.home) .box-image .page-header h1 { font-size: 24px !important; margin-bottom: 4px; }
+body.page:not(.home) .box-image .page-header span,
+body.page:not(.home) .box-image .page-header a { font-size: 13px; }
+
+.earshop-page,
+.earshop-page p,
+.earshop-page li,
+.earshop-page h2,
+.earshop-page small,
+.earshop-page strong,
+.earshop-page a,
+.earshop-page label,
+.earshop-page input,
+.earshop-page textarea {
+	font-family: "Be Vietnam Pro", Arial, sans-serif !important;
+}
+.earshop-page {
+	max-width: 960px;
+	margin: 0 auto;
+	color: #333;
+}
+.earshop-page p,
+.earshop-page li {
+	font-size: 15px !important;
+	line-height: 1.75 !important;
+	color: #3a3a3a;
+}
+.earshop-page h2 {
+	font-size: 19px !important;
+	font-weight: 700 !important;
+	line-height: 1.45 !important;
+	color: var(--es-text);
+	margin: 26px 0 10px !important;
+	padding-left: 12px;
+	border-left: 4px solid var(--es-orange);
+}
+.earshop-page ul { margin: 6px 0 14px 4px; padding-left: 18px; }
+.earshop-page li { margin-bottom: 6px; }
+.earshop-page li::marker { color: var(--es-orange); }
+.earshop-lead {
+	font-size: 17px !important;
+	font-weight: 700;
+	color: var(--es-orange) !important;
+	background: #FFF6F1;
+	border: 1px solid #F3C7B3;
+	border-radius: 12px;
+	padding: 12px 16px;
+	margin-bottom: 18px;
+}
+/* Khung trắng bo góc cho nội dung trang */
+body.page:not(.home) .single-page-wrapper,
+body.page:not(.home) #primary .entry-content {
+	background: #fff;
+}
+.earshop-policy,
+.earshop-about {
+	background: #fff;
+	border: 1px solid var(--es-line);
+	border-radius: 14px;
+	padding: 24px 30px;
+}
+.earshop-policy > p:first-child,
+.earshop-about > p:nth-child(2) { margin-top: 0; }
+
+/* ---------- Liên hệ ---------- */
+.earshop-contact { max-width: 1100px; }
+.es-contact-grid {
+	max-width: 520px;
+	margin: 0 auto;
+}
+.es-contact-info { padding: 24px 26px !important; box-shadow: 0 2px 12px rgba(0,0,0,.05); }
+.es-contact-info h2 { text-align: center; border-left: 0 !important; padding-left: 0 !important; }
+.es-contact-info h2::after { content: ""; display: block; width: 48px; height: 3px; margin: 8px auto 0; background: var(--es-orange); border-radius: 3px; }
+.es-contact-info,
+.es-map {
+	background: #fff;
+	border: 1px solid var(--es-line);
+	border-radius: 14px;
+	padding: 20px 22px;
+}
+.earshop-contact h2 {
+	margin: 0 0 14px !important;
+	font-size: 18px !important;
+}
+.es-contact-list { list-style: none !important; margin: 0 0 16px !important; padding: 0 !important; }
+.es-contact-list li {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	padding: 10px 0;
+	border-bottom: 1px dashed var(--es-line);
+	margin: 0 !important;
+}
+.es-contact-list li:last-child { border-bottom: 0; }
+.es-ico {
+	flex: 0 0 38px;
+	width: 38px;
+	height: 38px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 17px;
+	background: #FFF3EC;
+	border-radius: 50%;
+}
+.es-contact-list small {
+	display: block;
+	font-size: 12px;
+	color: var(--es-muted);
+	line-height: 1.3;
+}
+.es-contact-list strong,
+.es-contact-list a {
+	font-size: 15px;
+	font-weight: 700;
+	color: var(--es-text) !important;
+	text-decoration: none !important;
+	word-break: break-word;
+}
+.es-contact-list a:hover { color: var(--es-orange) !important; }
+.es-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	width: 100%;
+	padding: 11px 16px;
+	font-size: 14px;
+	font-weight: 700;
+	color: #fff !important;
+	background: var(--es-orange);
+	border-radius: 10px;
+	text-decoration: none !important;
+}
+.es-btn:hover { background: var(--es-orange-dark); }
+.es-btn::before { content: "🧭"; }
+.es-btn-outline {
+	width: auto;
+	color: var(--es-orange) !important;
+	background: #fff;
+	border: 1px solid var(--es-orange);
+	padding: 7px 14px;
+}
+.es-btn-outline:hover { background: #FFF3EC; }
+
+/* Bản đồ */
+.es-map { margin: 20px auto 0; max-width: 960px; }
+.es-map-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+.es-map-head h2 { margin: 0 !important; }
+.es-map iframe { display: block; width: 100%; border-radius: 12px; }
+
+@media (max-width: 767px) {
+	.earshop-policy, .earshop-about { padding: 18px 16px; }
+	.es-map iframe { height: 300px; }
+}
+
+/* ======================= Header kiểu CellphoneS ======================= */
+#masthead #top-header { padding: 10px 0 0; }
+#masthead .header-bg {
+	display: grid !important;
+	grid-template-columns: auto minmax(0, 1fr);
+	grid-template-areas: "logo details" "nav nav";
+	align-items: center;
+	column-gap: 28px;
+	row-gap: 2px;
+	margin: 0 !important;
+	padding: 10px 22px 0 !important;
+	border-radius: 16px;
+}
+#masthead .header-bg > div { width: auto !important; max-width: none !important; flex: none !important; padding: 0 !important; }
+#masthead .header-bg > div:nth-child(1) { grid-area: logo; }
+#masthead .header-bg > div:nth-child(2) { grid-area: nav; }
+#masthead .header-bg > div:nth-child(3) { grid-area: details; }
+
+/* Thanh tìm kiếm dài + Giỏ hàng + Đăng nhập */
+#masthead .header-details {
+	display: flex !important;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 12px;
+	text-align: left !important;
+}
+#masthead .header-details .currency,
+#masthead .header-details .translate-btn,
+#masthead .header-details .header-wislist,
+#masthead .header-details .admin-profile-image { display: none !important; }
+#masthead .header-product-search { flex: 1 1 auto; min-width: 0; margin: 0 !important; }
+#masthead .header-product-search form {
+	display: flex;
+	align-items: center;
+	width: 100% !important;
+	max-width: none !important;
+	height: 44px;
+	padding: 0 6px 0 16px;
+	background: #fff;
+	border: 1px solid #E3E3E3;
+	border-radius: 12px;
+	box-shadow: 0 1px 4px rgba(0,0,0,.06);
+}
+#masthead .header-product-search .search-field {
+	flex: 1 1 auto;
+	width: 100% !important;
+	height: 100%;
+	border: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	font-family: "Be Vietnam Pro", Arial, sans-serif;
+	font-size: 15px;
+	padding: 0 !important;
+	outline: none;
+}
+#masthead .header-product-search .search-submit {
+	flex: 0 0 auto;
+	width: 40px;
+	height: 34px;
+	border: 0;
+	border-radius: 9px;
+	color: #fff;
+	background: var(--es-orange) !important;
+}
+#masthead .product-cart,
+#masthead .es-head-login {
+	flex: 0 0 auto;
+	margin: 0 !important;
+	padding: 0 !important;
+	background: none !important;
+	width: auto !important;
+	height: auto !important;
+}
+#masthead .product-cart > a,
+#masthead .es-head-login > a {
+	display: inline-flex !important;
+	align-items: center;
+	gap: 8px;
+	height: 44px;
+	padding: 0 16px;
+	font-family: "Be Vietnam Pro", Arial, sans-serif;
+	font-size: 15px;
+	font-weight: 600;
+	color: #fff !important;
+	background: var(--es-orange);
+	border-radius: 12px;
+	text-decoration: none !important;
+	white-space: nowrap;
+	transition: background .15s ease;
+}
+#masthead .product-cart > a:hover,
+#masthead .es-head-login > a:hover { background: var(--es-orange-dark); }
+#masthead .product-cart > a i,
+#masthead .es-head-login > a i { font-size: 19px; line-height: 1; color: #fff !important; }
+#masthead .product-cart .cart-count {
+	top: -6px !important;
+	right: -6px !important;
+	left: auto !important;
+	min-width: 20px;
+	height: 20px;
+	line-height: 20px;
+	font-size: 11px;
+	background: #D7261E !important;
+	border: 2px solid #fff;
+}
+
+/* Menu 6 mục: một hàng gọn bên dưới */
+#masthead .navigation_header,
+#masthead .main-navigation { width: 100%; }
+#masthead #menu-menu-chinh {
+	display: flex !important;
+	flex-wrap: wrap;
+	gap: 4px 6px;
+	margin: 6px 0 0 !important;
+	padding: 0 !important;
+	border-top: 1px solid rgba(0,0,0,.06);
+}
+#masthead #menu-menu-chinh > li { margin: 0 !important; padding: 0 !important; }
+#masthead #menu-menu-chinh > li > a {
+	display: block;
+	padding: 10px 14px !important;
+	font-family: "Be Vietnam Pro", Arial, sans-serif !important;
+	font-size: 14px !important;
+	font-weight: 600 !important;
+	text-transform: none !important;
+	color: #333 !important;
+	border-bottom: 2px solid transparent;
+}
+#masthead #menu-menu-chinh > li > a:hover,
+#masthead #menu-menu-chinh > li.current-menu-item > a,
+#masthead #menu-menu-chinh > li.current_page_item > a {
+	color: var(--es-orange) !important;
+	border-bottom-color: var(--es-orange);
+}
+
+/* Ảnh nền đầu trang sản phẩm/danh mục thấp gọn như các trang khác */
+body.woocommerce .box-image,
+body.woocommerce .box-image .single-page-img,
+body.woocommerce .box-image .single-page-img:after { height: 150px !important; overflow: hidden; }
+body.woocommerce .box-image .page-header h1 { font-size: 24px !important; margin-bottom: 4px; }
+
+/* ======================= Lưới sản phẩm ở giữa, rộng hết khung ======================= */
+body.woocommerce #content-wrap.container { max-width: 1240px; }
+body.woocommerce #primary,
+body.woocommerce .content-area,
+body.woocommerce main#main { width: 100% !important; max-width: 100% !important; flex: 0 0 100% !important; float: none !important; margin: 0 auto !important; }
+body.woocommerce #secondary { display: none !important; }
+.woocommerce ul.products { justify-content: flex-start; }
+.woocommerce nav.woocommerce-pagination { text-align: center; margin-top: 26px; }
+.woocommerce nav.woocommerce-pagination ul { border: 0 !important; display: inline-flex; gap: 6px; }
+.woocommerce nav.woocommerce-pagination ul li { border: 0 !important; }
+.woocommerce nav.woocommerce-pagination ul li a,
+.woocommerce nav.woocommerce-pagination ul li span {
+	min-width: 38px; height: 38px; line-height: 38px !important; padding: 0 10px !important;
+	border-radius: 10px; background: #fff; border: 1px solid var(--es-line) !important;
+	font-weight: 600; color: #333;
+}
+.woocommerce nav.woocommerce-pagination ul li span.current { background: var(--es-orange); color: #fff; border-color: var(--es-orange) !important; }
+
+/* ======================= Chân trang nền đen ======================= */
+#colophon.site-footer { background: #111 !important; color: #d6d6d6 !important; margin-top: 40px; }
+#colophon #footer-widgets { padding: 36px 12px 14px !important; }
+#colophon .widget { margin-bottom: 22px !important; background: transparent !important; padding: 0 !important; box-shadow: none !important; }
+#colophon .widget-title,
+#colophon .widget h2 {
+	font-family: "Be Vietnam Pro", Arial, sans-serif !important;
+	font-size: 15px !important;
+	font-weight: 800 !important;
+	letter-spacing: 0 !important;
+	color: #fff !important;
+	margin: 0 0 12px !important;
+	padding-bottom: 8px;
+	border-bottom: 2px solid var(--es-orange);
+	display: inline-block;
+}
+#colophon, #colophon p, #colophon li, #colophon a { font-family: "Be Vietnam Pro", Arial, sans-serif !important; font-size: 14px !important; }
+#colophon ul { list-style: none !important; margin: 0 !important; padding: 0 !important; }
+#colophon li { padding: 5px 0 !important; border: 0 !important; color: #d6d6d6 !important; }
+#colophon a { color: #d6d6d6 !important; text-decoration: none !important; }
+#colophon a:hover { color: #FF8A4C !important; }
+#colophon .widget_product_categories li .count { color: #9a9a9a; }
+#colophon .post-date { display: block; font-size: 12px !important; color: #9a9a9a; }
+#colophon .site-info {
+	background: #000 !important;
+	color: #9a9a9a !important;
+	border-top: 1px solid #2a2a2a;
+	padding: 14px 0 !important;
+	text-align: center;
+	font-size: 13px !important;
+}
+
+/* Cột phải trang Tin tức: Tìm kiếm + Sản phẩm mới */
+body.page #secondary { display: none !important; }
+
+/* ======================= Điện thoại / máy tính bảng ======================= */
+@media (max-width: 1199px) {
+	#masthead .header-bg { grid-template-columns: auto minmax(0,1fr); grid-template-areas: "logo nav" "details details"; padding: 10px 14px !important; row-gap: 10px; }
+	#masthead .navigation_header { text-align: right; }
+	#masthead #menu-menu-chinh { border-top: 0; }
+}
+@media (max-width: 767px) {
+	#masthead .header-details { flex-wrap: wrap; }
+	#masthead .header-product-search { flex: 1 1 100%; }
+	#masthead .product-cart, #masthead .es-head-login { flex: 1 1 0; }
+	#masthead .product-cart > a, #masthead .es-head-login > a { width: 100%; justify-content: center; height: 40px; }
+	#masthead .site-branding-logo img { max-height: 46px; }
+}
+#colophon, #colophon * { text-transform: none !important; }
+
+/* ======================= Tin tức – bố cục kiểu CellphoneS ======================= */
+.es-blog-hero, .es-blog-hero .single-page-img, .es-blog-hero .single-page-img:after { height: 150px !important; overflow: hidden; }
+.es-blog-hero .page-header h1 { font-size: 26px !important; line-height: 1.3; }
+.es-blog {
+	max-width: 1000px; margin: 0 auto; padding: 32px 16px 56px; box-sizing: border-box;
+	font-family: "Be Vietnam Pro", Arial, sans-serif; color: var(--es-text);
+}
+.es-blog *, .es-blog h1, .es-blog h2, .es-blog h3, .es-blog p, .es-blog a, .es-blog li { font-family: "Be Vietnam Pro", Arial, sans-serif !important; text-transform: none; letter-spacing: 0; }
+.es-blog a { text-decoration: none; }
+.es-blog-heading {
+	position: relative; margin: 8px 0 22px !important; padding-bottom: 10px;
+	font-size: 22px !important; font-weight: 800 !important; text-transform: uppercase !important; color: var(--es-text) !important;
+}
+.es-blog-heading::after { content: ""; position: absolute; left: 0; bottom: 0; width: 140px; height: 4px; border-radius: 2px; background: var(--es-orange); }
+.es-post-list + .es-blog-heading, .es-post-featured + .es-blog-heading { margin-top: 40px !important; }
+
+/* Thẻ bài viết */
+.es-post { display: grid; grid-template-columns: 320px 1fr; gap: 22px; align-items: start; margin: 0 0 24px; }
+.es-post-thumb { display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 12px; background: #f2f2f2; }
+.es-post-thumb img { width: 100% !important; height: 100% !important; object-fit: cover; object-position: center 35%; display: block; transition: transform .35s ease; }
+.es-post-thumb:hover img { transform: scale(1.04); }
+.es-post-title { margin: 0 0 8px !important; font-size: 19px !important; font-weight: 700 !important; line-height: 1.45 !important; }
+.es-post-title a { color: var(--es-text) !important; }
+.es-post-title a:hover { color: var(--es-orange) !important; }
+.es-post-excerpt {
+	margin: 0 0 10px !important; font-size: 15px !important; line-height: 1.65 !important; color: #444 !important;
+	display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.es-post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13.5px; color: var(--es-muted); }
+.es-post-meta .es-dot { color: #c4c4c4; }
+.es-post-cat { color: var(--es-orange) !important; font-weight: 600; }
+.es-author { color: var(--es-text); font-weight: 600; }
+
+/* Bài nổi bật */
+.es-post-featured { grid-template-columns: 1.15fr 1fr; gap: 28px; align-items: center; padding-bottom: 8px; }
+.es-post-featured .es-post-title { font-size: 25px !important; line-height: 1.4 !important; }
+.es-post-featured .es-post-excerpt { -webkit-line-clamp: 4; font-size: 15.5px !important; }
+.es-post-more {
+	margin-left: auto; padding: 8px 18px; border-radius: 10px; background: var(--es-orange); color: #fff !important;
+	font-size: 14px; font-weight: 700;
+}
+.es-post-more:hover { background: var(--es-orange-dark); }
+
+/* Phân trang */
+.es-blog .pagination, .es-blog .nav-links { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+.es-blog .page-numbers { min-width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--es-line); border-radius: 10px; color: var(--es-text) !important; }
+.es-blog .page-numbers.current { background: var(--es-orange); border-color: var(--es-orange); color: #fff !important; }
+.es-blog-empty { text-align: center; padding: 48px 0; }
+
+/* Chi tiết bài viết */
+.es-single { max-width: 820px; }
+.es-crumb { display: flex; flex-wrap: wrap; gap: 6px; font-size: 13.5px; color: var(--es-muted); margin-bottom: 18px; }
+.es-crumb a { color: var(--es-muted) !important; }
+.es-crumb a:hover { color: var(--es-orange) !important; }
+.es-crumb-now { color: var(--es-text); }
+.es-article-title { margin: 0 0 12px !important; font-size: 30px !important; font-weight: 800 !important; line-height: 1.35 !important; color: var(--es-text) !important; }
+.es-article .es-post-meta { padding-bottom: 16px; border-bottom: 1px solid var(--es-line); margin-bottom: 20px; }
+.es-article-lead { font-size: 17px !important; line-height: 1.7 !important; font-weight: 600 !important; color: #333 !important; margin: 0 0 20px !important; }
+.es-article-cover { margin: 0 0 26px; }
+.es-article-cover img { width: 100%; height: auto; display: block; border-radius: 14px; }
+.es-article-content p, .es-article-content li { font-size: 16.5px !important; line-height: 1.8 !important; color: #2b2b2b !important; text-align: justify; }
+.es-article-content p { margin: 0 0 16px !important; }
+.es-article-content h2 { font-size: 22px !important; font-weight: 700 !important; line-height: 1.45 !important; margin: 30px 0 12px !important; padding-left: 12px; border-left: 4px solid var(--es-orange); color: var(--es-text) !important; }
+.es-article-content h3 { font-size: 19px !important; font-weight: 700 !important; margin: 24px 0 10px !important; }
+.es-article-content ul, .es-article-content ol { margin: 0 0 16px 22px !important; padding: 0 !important; }
+.es-article-content ul li::marker { color: var(--es-orange); }
+.es-article-content figure { margin: 26px auto !important; max-width: 100%; }
+.es-article-content figure img { width: 100%; height: auto; border-radius: 12px; display: block; }
+.es-article-content figcaption { margin-top: 8px; text-align: center; font-size: 13.5px !important; font-style: italic; color: var(--es-muted) !important; }
+
+/* Bài viết liên quan */
+.es-related { margin-top: 44px; padding-top: 8px; border-top: 1px solid var(--es-line); }
+.es-related .es-blog-heading { margin-top: 24px !important; }
+.es-related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.es-related-item { display: flex; flex-direction: column; gap: 8px; color: var(--es-text) !important; }
+.es-related-item img { width: 100%; aspect-ratio: 16 / 9; height: auto; object-fit: cover; object-position: center 35%; border-radius: 10px; }
+.es-related-title { font-size: 15px; font-weight: 700; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.es-related-item:hover .es-related-title { color: var(--es-orange); }
+.es-related-date { font-size: 13px; color: var(--es-muted); }
+
+/* Bình luận */
+.es-comments { margin-top: 40px; padding: 24px; border: 1px solid var(--es-line); border-radius: 14px; background: #fff; }
+.es-comments h2, .es-comments h3 { font-size: 20px !important; font-weight: 800 !important; margin: 0 0 12px !important; }
+.es-comments p, .es-comments label { font-size: 14.5px !important; }
+.es-comments input[type=text], .es-comments input[type=email], .es-comments input[type=url], .es-comments textarea { width: 100%; box-sizing: border-box; border: 1px solid #d9d9d9; border-radius: 10px; padding: 10px 12px; font-size: 15px; }
+.es-comments input[type=submit] { background: var(--es-orange) !important; color: #fff !important; border: 0 !important; border-radius: 10px !important; padding: 10px 22px !important; font-weight: 700 !important; text-transform: none !important; cursor: pointer; }
+
+/* Tablet */
+@media (max-width: 900px) {
+	.es-post.es-post-featured { grid-template-columns: 1fr; gap: 16px; }
+	.es-post { grid-template-columns: 260px 1fr; gap: 16px; }
+	.es-article-title { font-size: 26px !important; }
+}
+/* Điện thoại */
+@media (max-width: 600px) {
+	.es-blog { padding: 22px 16px 40px; }
+	.es-blog-heading { font-size: 19px !important; }
+	.es-post { grid-template-columns: 128px 1fr; gap: 12px; margin-bottom: 18px; }
+	.es-post-thumb { border-radius: 8px; aspect-ratio: 4 / 3; }
+	.es-post-title { font-size: 15.5px !important; line-height: 1.4 !important; margin-bottom: 6px !important; }
+	.es-post .es-post-excerpt { display: none; }
+	.es-post .es-post-meta { font-size: 12.5px; }
+	.es-post.es-post-featured { grid-template-columns: 1fr; }
+	.es-post-featured .es-post-thumb { aspect-ratio: 16 / 9; border-radius: 12px; }
+	.es-post-featured .es-post-title { font-size: 20px !important; }
+	.es-post-featured .es-post-excerpt { display: -webkit-box; -webkit-line-clamp: 3; }
+	.es-article-title { font-size: 23px !important; }
+	.es-article-content p, .es-article-content li { font-size: 16px !important; text-align: left; }
+	.es-related-grid { grid-template-columns: 1fr; }
+	.es-related-item { flex-direction: row; align-items: flex-start; }
+	.es-related-item img { width: 128px; flex: none; aspect-ratio: 4 / 3; }
+	.es-comments { padding: 18px; }
+}
+.es-comments textarea { height: 140px !important; min-height: 0 !important; }
+@media (max-width: 600px) {
+	.es-post-list .es-post-meta > span:nth-last-child(-n+2), .es-article .es-post-meta > span:nth-last-child(-n+2) { display: none; }
+	.es-article-lead { font-size: 15.5px !important; }
+}
+
+/* ===== Slider "Nổi bật nhất" ===== */
+.es-feat-slider { position: relative; overflow: hidden; margin-bottom: 8px; }
+.es-feat-track { display: flex; transition: transform .6s cubic-bezier(.22,.61,.36,1); will-change: transform; }
+.es-feat-slide { flex: 0 0 100%; min-width: 100%; box-sizing: border-box; }
+.es-feat-slide .es-post-featured { margin-bottom: 0; padding-bottom: 44px; }
+.es-feat-dots { position: absolute; left: 0; right: 0; bottom: 10px; display: flex; justify-content: center; gap: 8px; }
+.es-feat-dots button { width: 9px; height: 9px; padding: 0 !important; border: 0 !important; border-radius: 99px; background: #d6d0c8 !important; cursor: pointer; transition: width .3s, background .3s; }
+.es-feat-dots button.is-active { width: 26px; background: var(--es-orange) !important; }
+.es-feat-nav {
+	position: absolute; top: calc(50% - 22px); transform: translateY(-50%); z-index: 2;
+	width: 40px; height: 40px; padding: 0 !important; border: 0 !important; border-radius: 50%;
+	background: rgba(255,255,255,.92) !important; color: var(--es-text) !important; font-size: 26px; line-height: 1;
+	box-shadow: 0 2px 10px rgba(0,0,0,.15); cursor: pointer; opacity: 0; transition: opacity .2s;
+}
+.es-feat-prev { left: 10px; }
+.es-feat-next { right: 10px; }
+.es-feat-slider:hover .es-feat-nav, .es-feat-nav:focus-visible { opacity: 1; }
+@media (hover: none) { .es-feat-nav { display: none; } }
+@media (prefers-reduced-motion: reduce) { .es-feat-track { transition: none; } }
+
+/* ===== Widget "Bài viết mới" cuối bài viết ===== */
+.es-after-post { margin-top: 40px; padding-top: 8px; border-top: 1px solid var(--es-line); }
+.es-after-post .es-blog-heading { margin-top: 24px !important; }
+.es-after-widget ul { list-style: none; margin: 0 !important; padding: 0 !important; display: grid; gap: 0; }
+.es-after-widget li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px 0; border-bottom: 1px dashed var(--es-line); }
+.es-after-widget li:last-child { border-bottom: 0; }
+.es-after-widget li a { font-size: 15.5px; font-weight: 600; line-height: 1.5; color: var(--es-text) !important; }
+.es-after-widget li a:hover { color: var(--es-orange) !important; }
+.es-after-widget .post-date { flex: none; font-size: 13px; color: var(--es-muted); }
+@media (max-width: 600px) { .es-after-widget li { flex-direction: column; gap: 2px; } }
+
+/* ======================= Trang chủ Wipo ======================= */
+.es-home { max-width: 1296px; margin: 0 auto; padding: 22px 0 48px; font-family: "Be Vietnam Pro", Arial, sans-serif; color: var(--es-text); }
+.es-home a { text-decoration: none; }
+.es-home h2, .es-home h3 { font-family: "Be Vietnam Pro", Arial, sans-serif !important; text-transform: none; letter-spacing: 0; }
+
+/* 1. Danh mục + banner */
+.es-hero { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 16px; align-items: stretch; }
+.es-cat-menu { display: flex; flex-direction: column; gap: 4px; padding: 10px; background: #fff; border-radius: 16px; box-shadow: 0 1px 8px rgba(0,0,0,.08); }
+.es-cat-menu a { display: flex; align-items: center; gap: 12px; flex: 1; padding: 10px; border-radius: 12px; color: var(--es-text) !important; transition: background .2s; }
+.es-cat-menu a:hover { background: #FFF1DE; }
+.es-cat-menu img { width: 44px; height: 44px; object-fit: contain; border-radius: 10px; background: #fff; flex: none; }
+.es-cat-name { flex: 1; font-size: 15px; font-weight: 700; line-height: 1.3; }
+.es-cat-name small { display: block; font-size: 12.5px; font-weight: 500; color: var(--es-muted); margin-top: 2px; }
+.es-cat-arrow { color: #bbb; font-size: 20px; }
+
+.es-banner { position: relative; overflow: hidden; border-radius: 18px; min-height: 340px; background: linear-gradient(120deg, #FFF7EE 0%, #FFE9D8 100%); }
+.es-banner .es-track { display: flex; flex-wrap: nowrap !important; height: 100%; margin: 0 !important; padding: 0 !important; transition: transform .6s cubic-bezier(.22,.61,.36,1); will-change: transform; }
+.es-banner .es-bn-list { margin: 0 !important; padding: 0 !important; height: 100%; }
+
+/* Một banner (block Nhóm "es-bn") */
+.es-banner .es-bn { flex: 0 0 100%; min-width: 100%; box-sizing: border-box; display: flex; align-items: center; margin: 0 !important; padding: 28px 56px 46px !important; background: var(--bn-bg, transparent); }
+.es-banner .es-bn > .wp-block-group__inner-container { width: 100%; }
+.es-banner .es-bn-cols { display: grid !important; grid-template-columns: minmax(0, 430px) minmax(0, 400px); justify-content: center; align-items: center; gap: 40px !important; margin: 0 !important; width: 100%; }
+.es-banner .es-bn-cols > .wp-block-column { flex: none !important; width: auto !important; margin: 0 !important; }
+.es-banner .es-bn-text > * { margin: 0 !important; }
+.es-banner .es-bn-tag { display: inline-block; padding: 5px 12px; border-radius: 99px; background: var(--bn-tag-bg, rgba(232,73,44,.12)); color: var(--bn-tag, #E8492C); font-size: 13px !important; font-weight: 700; }
+.es-banner .es-bn-title { margin: 12px 0 10px !important; font-size: 36px !important; font-weight: 800 !important; line-height: 1.15 !important; color: var(--bn-title, #3B0D11) !important; text-transform: none !important; }
+.es-banner .es-bn-price { display: inline-flex; align-items: baseline; gap: 10px; font-size: 16px !important; color: var(--bn-old, #8a7a72); }
+.es-banner .es-bn-price strong { font-size: 32px; font-weight: 800; color: var(--bn-price, #E8492C); letter-spacing: -.01em; }
+.es-banner .es-bn-price s { font-size: 16px; }
+.es-banner .es-bn-price strong, .es-banner .es-bn-price s { white-space: nowrap; }
+.es-banner .es-bn-off { display: inline-block; margin-left: 10px !important; padding: 3px 10px; border-radius: 8px; background: var(--bn-off-bg, #3B0D11); color: var(--bn-off, #FFF1DE); font-size: 13px !important; font-weight: 700; vertical-align: 6px; }
+.es-banner .es-bn-btns { margin-top: 20px !important; }
+.es-banner .es-bn-btns .wp-block-button__link { padding: 12px 28px !important; border-radius: 12px !important; background: var(--bn-btn, #E8492C) !important; color: var(--bn-btn-text, #fff) !important; font-size: 15px !important; font-weight: 700 !important; text-decoration: none !important; transition: background .2s, transform .2s; }
+.es-banner .es-bn-btns .wp-block-button__link:hover { background: var(--bn-btn-hover, #C93A20) !important; transform: translateY(-1px); }
+/* Khung ảnh ngang, sát phần giá */
+.es-banner .es-bn-img { margin: 0 !important; width: 100%; aspect-ratio: 16 / 10; background: #fff; border-radius: 20px; box-shadow: 0 12px 32px rgba(59,13,17,.12); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.es-banner .es-bn-img a { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; }
+.es-banner .es-bn-img img { width: 100% !important; height: 100% !important; max-width: none; object-fit: contain; }
+.es-banner-nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 40px; height: 40px; padding: 0 !important; border: 0 !important; border-radius: 50%; background: rgba(255,255,255,.9) !important; color: var(--es-text) !important; font-size: 26px; line-height: 1; box-shadow: 0 2px 10px rgba(0,0,0,.15); cursor: pointer; opacity: 0; transition: opacity .2s; }
+.es-banner-prev { left: 12px; } .es-banner-next { right: 12px; }
+.es-banner:hover .es-banner-nav, .es-banner-nav:focus-visible { opacity: 1; }
+.es-banner-dots { position: absolute; left: 0; right: 0; bottom: 14px; display: flex; justify-content: center; gap: 8px; }
+.es-banner-dots button { width: 9px; height: 9px; padding: 0 !important; border: 0 !important; border-radius: 99px; background: rgba(140,140,140,.55) !important; cursor: pointer; transition: width .3s, background .3s; }
+.es-banner-dots button.is-active { width: 26px; background: #E8492C !important; }
+@media (hover: none) { .es-banner-nav { display: none; } }
+@media (prefers-reduced-motion: reduce) { .es-banner .es-track { transition: none; } }
+
+/* 2. Cam kết */
+.es-trust { list-style: none; margin: 16px 0 0 !important; padding: 0 !important; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.es-trust li { display: flex; align-items: center; gap: 10px; padding: 14px 16px; background: #fff; border-radius: 14px; box-shadow: 0 1px 8px rgba(0,0,0,.06); font-size: 14.5px; font-weight: 600; }
+.es-trust li span { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: #FFF1DE; color: #E8492C; font-weight: 800; flex: none; }
+.es-trust a { color: var(--es-text) !important; }
+.es-trust a:hover { color: #E8492C !important; }
+
+/* 3–5. Các khu vực */
+.es-home-sec { margin-top: 40px; }
+.es-home-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.es-home-head .es-blog-heading { margin: 0 !important; font-size: 22px !important; font-weight: 800 !important; text-transform: uppercase !important; position: relative; padding-bottom: 10px; }
+.es-home-head .es-blog-heading::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100px; height: 4px; border-radius: 2px; background: var(--es-orange); }
+.es-home-more { flex: none; font-size: 14.5px; font-weight: 700; color: #E8492C !important; }
+.es-home-more:hover { text-decoration: underline; }
+.es-hot { padding: 20px; margin-left: -20px; margin-right: -20px; border-radius: 20px; background: #FFF1DE; }
+.es-brand-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: -6px 0 16px; }
+.es-brand-chips a { padding: 6px 14px; border-radius: 99px; background: #fff; border: 1px solid var(--es-line); font-size: 13.5px; font-weight: 600; color: var(--es-text) !important; transition: border-color .2s, color .2s; }
+.es-brand-chips a:hover { border-color: #E8492C; color: #E8492C !important; }
+.es-home .woocommerce ul.products { margin: 0 !important; }
+
+.es-news-carousel { position: relative; overflow: hidden; padding-bottom: 30px; }
+.es-home-news { display: flex; gap: 18px; transition: transform .6s cubic-bezier(.22,.61,.36,1); will-change: transform; }
+.es-news-card { flex: 0 0 calc((100% - 36px) / 3); min-width: 0; display: flex; flex-direction: column; gap: 8px; color: var(--es-text) !important; }
+.es-news-nav { position: absolute; top: calc(50% - 50px); transform: translateY(-50%); z-index: 2; width: 40px; height: 40px; padding: 0 !important; border: 0 !important; border-radius: 50%; background: rgba(255,255,255,.95) !important; color: var(--es-text) !important; font-size: 26px; line-height: 1; box-shadow: 0 2px 10px rgba(0,0,0,.15); cursor: pointer; opacity: 0; transition: opacity .2s; }
+.es-news-prev { left: 10px; } .es-news-next { right: 10px; }
+.es-news-carousel:hover .es-news-nav, .es-news-nav:focus-visible { opacity: 1; }
+.es-news-dots { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; gap: 8px; }
+.es-news-dots button { width: 9px; height: 9px; padding: 0 !important; border: 0 !important; border-radius: 99px; background: rgba(140,140,140,.45) !important; cursor: pointer; transition: width .3s, background .3s; }
+.es-news-dots button.is-active { width: 26px; background: var(--es-orange) !important; }
+.es-news-title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+@media (hover: none) { .es-news-nav { display: none; } }
+@media (prefers-reduced-motion: reduce) { .es-home-news { transition: none; } }
+@media (max-width: 991px) { .es-news-card { flex-basis: calc((100% - 18px) / 2); } }
+@media (max-width: 600px) { .es-home-news { gap: 12px; } .es-news-card { flex-basis: 82%; } }
+.es-news-card img { width: 100%; aspect-ratio: 16 / 9; height: auto; object-fit: cover; object-position: center 35%; border-radius: 14px; }
+.es-news-title { font-size: 16px; font-weight: 700; line-height: 1.45; }
+.es-news-card:hover .es-news-title { color: #E8492C; }
+.es-news-date { font-size: 13px; color: var(--es-muted); }
+
+/* Tablet */
+@media (max-width: 1340px) { .es-home { padding-left: 16px; padding-right: 16px; } .es-hot { margin-left: 0; margin-right: 0; } }
+@media (max-width: 991px) {
+	.es-hero { grid-template-columns: 1fr; }
+	.es-cat-menu { order: 2; flex-direction: row; overflow-x: auto; padding: 8px; }
+	.es-cat-menu a { flex: 1 0 auto; padding: 8px 12px; }
+	.es-cat-arrow { display: none; }
+	.es-trust { grid-template-columns: repeat(2, 1fr); }
+	.es-banner .es-bn { padding: 24px 32px 44px !important; }
+	.es-banner .es-bn-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 24px !important; }
+	.es-banner .es-bn-title { font-size: 28px !important; }
+}
+/* Điện thoại */
+@media (max-width: 600px) {
+	.es-home { padding-top: 14px; }
+	.es-banner { min-height: 0; border-radius: 14px; }
+	.es-banner .es-bn { padding: 16px 14px 34px !important; }
+	.es-banner .es-bn-cols { grid-template-columns: minmax(0, 1fr) 128px; gap: 12px !important; }
+	.es-banner .es-bn-tag { font-size: 11.5px !important; padding: 3px 9px; }
+	.es-banner .es-bn-title { font-size: 19px !important; margin: 8px 0 6px !important; }
+	.es-banner .es-bn-price { flex-wrap: wrap; gap: 0 6px; font-size: 12.5px !important; }
+	.es-banner .es-bn-price strong { font-size: 18px; }
+	.es-banner .es-bn-price s { font-size: 12.5px; }
+	.es-banner .es-bn-off { margin: 4px 0 0 !important; font-size: 11.5px !important; padding: 2px 7px; vertical-align: 0; }
+	.es-banner .es-bn-btns { margin-top: 10px !important; }
+	.es-banner .es-bn-btns .wp-block-button__link { padding: 8px 16px !important; font-size: 13.5px !important; border-radius: 10px !important; }
+	.es-banner .es-bn-img { aspect-ratio: 1; border-radius: 14px; }
+	.es-cat-menu { display: grid; grid-template-columns: 1fr 1fr; overflow: visible; }
+	.es-cat-menu img { width: 36px; height: 36px; }
+	.es-cat-name { font-size: 13.5px; }
+	.es-trust li { padding: 10px 12px; font-size: 13px; }
+	.es-trust li span { width: 28px; height: 28px; }
+	.es-home-sec { margin-top: 30px; }
+	.es-home-head .es-blog-heading { font-size: 18px !important; }
+	.es-hot { padding: 14px; }
+}
+
+/* Lưới 5 sản phẩm mỗi hàng trên màn hình rộng (giống CellphoneS) */
+@media (min-width: 1200px) {
+	.woocommerce ul.products li.product,
+	.woocommerce-page ul.products li.product { width: calc((100% - 64px) / 5) !important; }
+}
+
+/* ===== Banner: bảng màu riêng theo hãng / dòng sản phẩm ===== */
+/* Apple AirPods: xám bạc sáng, điểm nhấn xanh dương */
+.es-bn--apple-airpods { --bn-bg: linear-gradient(120deg, #F7F7F9 0%, #E6E8EE 100%); --bn-title: #1D1D1F; --bn-tag-bg: rgba(0,102,204,.10); --bn-tag: #0058B0; --bn-price: #0066CC; --bn-old: #6E6E73; --bn-off-bg: #1D1D1F; --bn-off: #FFFFFF; --bn-btn: #0066CC; --bn-btn-hover: #0052A3; --bn-btn-text: #FFFFFF; }
+/* Sony WH-CH520: hồng phấn ấm (theo màu hồng của chính mẫu tai nghe), điểm nhấn mâm xôi — tách hẳn khỏi tông xám bạc của Apple */
+.es-bn--sony-wh { --bn-bg: radial-gradient(circle at 88% 18%, rgba(255,255,255,.75) 0, rgba(255,255,255,0) 42%), linear-gradient(120deg, #FFE6EE 0%, #F6D3E2 55%, #E9D6F3 100%); --bn-title: #2B1330; --bn-tag-bg: rgba(176,18,79,.10); --bn-tag: #9C0F45; --bn-price: #B0124F; --bn-old: #7A5566; --bn-off-bg: #2B1330; --bn-off: #FFFFFF; --bn-btn: #B0124F; --bn-btn-hover: #8E0E40; --bn-btn-text: #FFFFFF; }
+/* JBL: cam ấm, chữ đen */
+.es-bn--jbl { --bn-bg: linear-gradient(120deg, #FFF4EC 0%, #FFDCC6 100%); --bn-title: #1A1A1A; --bn-tag-bg: rgba(210,63,0,.12); --bn-tag: #B83700; --bn-price: #C73C00; --bn-old: #7A6458; --bn-off-bg: #1A1A1A; --bn-off: #FFFFFF; --bn-btn: #C73C00; --bn-btn-hover: #A53200; --bn-btn-text: #FFFFFF; }
+/* Sony INZONE (gaming): nền tối, điểm nhấn tím */
+.es-bn--sony-inzone { --bn-bg: linear-gradient(120deg, #16171D 0%, #272A35 100%); --bn-title: #FFFFFF; --bn-tag-bg: rgba(255,255,255,.12); --bn-tag: #D9D3FF; --bn-price: #B8ABFF; --bn-old: #A2A6B3; --bn-off-bg: #FFFFFF; --bn-off: #16171D; --bn-btn: #6B55F0; --bn-btn-hover: #5944D6; --bn-btn-text: #FFFFFF; }
+/* Marshall: đen than, chữ kem, điểm nhấn đồng thau */
+.es-bn--marshall { --bn-bg: linear-gradient(120deg, #1C1B19 0%, #2E2A24 100%); --bn-title: #F3E8D2; --bn-tag-bg: rgba(200,169,106,.16); --bn-tag: #E5CB91; --bn-price: #DDBE7B; --bn-old: #ADA390; --bn-off-bg: #F3E8D2; --bn-off: #1C1B19; --bn-btn: #C8A96A; --bn-btn-hover: #B4955A; --bn-btn-text: #1C1B19; }
+
+
+/* ===== Căn giữa nội dung các trang bị lệch trái (cột phải đã ẩn nên #primary dồn sang trái) =====
+   Chỉ áp dụng: Giới thiệu (895), Liên hệ (899), Chính sách mua hàng (896), Chính sách đổi trả (8), Tài khoản (22).
+   Giữ nguyên chiều rộng khối nội dung, chỉ đưa ra giữa. */
+body.page-id-895 #content-wrap > #primary,
+body.page-id-899 #content-wrap > #primary,
+body.page-id-896 #content-wrap > #primary,
+body.page-id-8 #content-wrap > #primary,
+body.page-id-22 #content-wrap > #primary,
+body.page-id-1018 #content-wrap > #primary,
+body.page-id-1019 #content-wrap > #primary {
+	float: none !important;
+	margin-left: auto !important;
+	margin-right: auto !important;
+}
+
+/* ======================= Hàng "Chọn theo hãng" trên trang dòng sản phẩm ======================= */
+.es-brand-row { margin: 0 0 18px; }
+.es-brand-row-title { margin: 0 0 12px !important; font-size: 20px !important; font-weight: 800 !important; color: #222 !important; text-transform: none !important; }
+.es-brand-row ul { list-style: none; margin: 0 !important; padding: 0 !important; display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 10px; }
+.es-brand-row li { margin: 0 !important; padding: 0 !important; }
+.es-brand-row a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; height: 58px; padding: 6px 10px; border: 1px solid #E4E4E7; border-radius: 10px; background: #fff; text-decoration: none !important; transition: border-color .2s, box-shadow .2s, background .2s; }
+.es-brand-row .es-brand-name { font-size: 16px; font-weight: 800; letter-spacing: .02em; color: #222; line-height: 1.2; text-align: center; }
+.es-brand-row .es-brand-count { font-size: 12px; color: #8A8A8A; line-height: 1.2; }
+.es-brand-row a:hover { border-color: #E8492C; box-shadow: 0 4px 14px rgba(232,73,44,.12); }
+.es-brand-row a:hover .es-brand-name { color: #E8492C; }
+.es-brand-row a.is-active { border-color: #E8492C; background: #FFF1DE; box-shadow: inset 0 0 0 1px #E8492C; }
+.es-brand-row a.is-active .es-brand-name { color: #E8492C; }
+.es-brand-row a:focus-visible { outline: 2px solid #E8492C; outline-offset: 2px; }
+@media (max-width: 600px) {
+	.es-brand-row ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+	.es-brand-row a { height: 52px; }
+	.es-brand-row .es-brand-name { font-size: 14px; }
+}
+
+/* ======================= Ảnh nền tiêu đề trang (danh mục, giỏ hàng, trang con) =======================
+   Ảnh nền riêng từng trang (ảnh chụp + 3 ảnh SVG) đã tối sẵn nên giảm lớp phủ đen 70% của theme, chỉ phủ nhẹ ở giữa cho chữ. */
+.box-image .single-page-img { background-position: center center !important; }
+.box-image .single-page-img:after { opacity: 1 !important; background: radial-gradient(ellipse at center, rgba(0,0,0,.38) 0%, rgba(0,0,0,.12) 55%, rgba(0,0,0,0) 80%) !important; }
+.box-image .page-header h1, .box-image .page-header h2 { text-shadow: 0 2px 12px rgba(0,0,0,.45); letter-spacing: .04em; }
+
+/* ======================= Tin tức: lưới thẻ bài viết 3 cột (đồng nhất ảnh 16:9) ======================= */
+.es-post-list.es-post-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 24px; }
+.es-post-grid .es-post { display: flex; flex-direction: column; gap: 14px; margin: 0; height: 100%; }
+.es-post-grid .es-post-thumb { aspect-ratio: 16 / 9; border-radius: 12px; }
+.es-post-grid .es-post-body { display: flex; flex-direction: column; flex: 1; }
+.es-post-grid .es-post-title { font-size: 17.5px !important; line-height: 1.45 !important; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: calc(17.5px * 1.45 * 2); }
+.es-post-grid .es-post-excerpt { font-size: 14.5px !important; -webkit-line-clamp: 2; }
+.es-post-grid .es-post-meta { margin-top: auto; }
+/* Ảnh bìa trong trang chi tiết cùng tỉ lệ 16:9 */
+.es-article-cover img { aspect-ratio: 16 / 9; object-fit: cover; object-position: center 40%; }
+@media (max-width: 900px) {
+	.es-post-list.es-post-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 18px; }
+}
+@media (max-width: 600px) {
+	.es-post-list.es-post-grid { grid-template-columns: 1fr; gap: 0; }
+	.es-post-grid .es-post { display: grid; grid-template-columns: 128px 1fr; gap: 12px; margin-bottom: 18px; height: auto; }
+	.es-post-grid .es-post-thumb { aspect-ratio: 4 / 3; border-radius: 8px; }
+	.es-post-grid .es-post-title { font-size: 15.5px !important; min-height: 0; -webkit-line-clamp: 3; }
+}
+
+/* ======================= Giỏ hàng: khung Mã ưu đãi riêng ======================= */
+.woocommerce-cart .woocommerce-cart-form .actions .coupon { display: none !important; }
+.woocommerce-cart .cart-collaterals { display: flex; flex-direction: column; align-items: flex-end; gap: 20px; }
+.woocommerce-cart .cart-collaterals .cart_totals { float: none !important; }
+.es-coupon-box { width: 48%; box-sizing: border-box; padding: 20px 22px; border: 1.5px dashed #E8492C; border-radius: 14px; background: #FFF1DE; }
+.es-coupon-title { margin: 0 0 4px !important; font-size: 20px !important; font-weight: 800 !important; color: #3B0D11 !important; text-transform: none !important; }
+.es-coupon-note { margin: 0 0 14px !important; font-size: 14px !important; color: #6B4B45 !important; }
+.es-coupon-form { display: flex; gap: 10px; margin: 0; }
+.es-coupon-form input.input-text { flex: 1; min-width: 0; height: 48px; padding: 0 16px !important; border: 1px solid #E4CBB8 !important; border-radius: 10px !important; background: #fff !important; font-size: 15px !important; letter-spacing: .04em; }
+.es-coupon-form input.input-text:focus { border-color: #E8492C !important; outline: 2px solid rgba(232,73,44,.25); }
+.es-coupon-form .button { height: 48px; padding: 0 26px !important; border: 0 !important; border-radius: 10px !important; background: #E8492C !important; color: #fff !important; font-size: 15px !important; font-weight: 700 !important; text-transform: none !important; letter-spacing: 0 !important; white-space: nowrap; cursor: pointer; }
+.es-coupon-form .button:hover { background: #C93A20 !important; }
+.es-coupon-applied { margin: 10px 0 0 !important; font-size: 14px !important; color: #2E7D32 !important; }
+@media (max-width: 768px) {
+	.woocommerce-cart .cart-collaterals { align-items: stretch; }
+	.es-coupon-box { width: 100%; }
+}
+/* Logo hãng trong hàng "Chọn theo hãng" (logo 240x50 lấy từ CellphoneS) */
+.es-brand-row a.has-logo { gap: 4px; }
+.es-brand-row .es-brand-logo { display: block; width: auto !important; max-width: 100%; height: 30px !important; object-fit: contain; }
+.es-brand-row a.has-logo:hover .es-brand-logo { transform: scale(1.04); transition: transform .2s; }
+@media (max-width: 600px) { .es-brand-row .es-brand-logo { height: 24px !important; } }
+
+/* ======================= Giỏ hàng gọn, 2 cột (tham khảo CellphoneS) ======================= */
+.woocommerce-cart .entry-content > .woocommerce { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 20px 24px; align-items: start; }
+.woocommerce-cart .entry-content > .woocommerce > .woocommerce-notices-wrapper,
+.woocommerce-cart .entry-content > .woocommerce > .es-cart-bar,
+.woocommerce-cart .entry-content > .woocommerce > .cart-empty,
+.woocommerce-cart .entry-content > .woocommerce > .return-to-shop,
+.woocommerce-cart .entry-content > .woocommerce > .woocommerce-info { grid-column: 1 / -1; }
+.woocommerce-cart .entry-content > .woocommerce > .woocommerce-notices-wrapper:empty { display: none; }
+.es-cart-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 18px; background: #fff; border: 1px solid var(--es-line); border-radius: 14px; font-size: 14.5px; }
+.es-cart-back { color: var(--es-text) !important; font-weight: 600; text-decoration: none !important; }
+.es-cart-back:hover { color: var(--es-orange) !important; }
+.es-cart-crumb { color: var(--es-muted); }
+.es-cart-crumb::before { content: "/"; margin-right: 12px; color: #c9c9c9; }
+.es-cart-ship { margin-left: auto; padding: 6px 14px; border-radius: 10px; background: #FFF1DE; color: #3B0D11; font-size: 13.5px; }
+.es-cart-ship strong { color: var(--es-orange); }
+/* Danh sách sản phẩm */
+.woocommerce-cart .woocommerce-cart-form { margin: 0 !important; background: #fff; border: 1px solid var(--es-line); border-radius: 14px; padding: 6px 18px 14px; }
+.woocommerce-cart table.shop_table.cart { border: 0 !important; margin: 0 !important; border-collapse: collapse !important; }
+.woocommerce-cart table.shop_table.cart th, .woocommerce-cart table.shop_table.cart td { border: 0 !important; border-bottom: 1px solid #F0F0F0 !important; padding: 12px 8px !important; font-size: 14.5px !important; vertical-align: middle; background: transparent !important; }
+.woocommerce-cart table.shop_table.cart thead th { font-size: 12.5px !important; font-weight: 600 !important; color: var(--es-muted) !important; text-transform: uppercase; letter-spacing: .03em; }
+.woocommerce-cart table.shop_table.cart td.product-thumbnail img { width: 64px !important; height: 64px !important; object-fit: contain; border: 1px solid #EFEFEF; border-radius: 10px; background: #fff; }
+.woocommerce-cart table.shop_table.cart td.product-name a { color: var(--es-text) !important; font-weight: 600; text-decoration: none !important; line-height: 1.45; }
+.woocommerce-cart table.shop_table.cart td.product-name a:hover { color: var(--es-orange) !important; }
+.woocommerce-cart table.shop_table.cart td.product-subtotal { font-weight: 700; color: var(--es-orange) !important; }
+.woocommerce-cart table.shop_table.cart td.product-remove a.remove { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; font-size: 18px !important; color: #9a9a9a !important; background: #F5F5F5; text-decoration: none !important; }
+.woocommerce-cart table.shop_table.cart td.product-remove a.remove:hover { background: #FDE7E2; color: #E8492C !important; }
+.woocommerce-cart table.shop_table.cart .quantity .qty { width: 64px; height: 38px; border: 1px solid #DDD; border-radius: 8px; text-align: center; font-size: 14.5px; }
+.woocommerce-cart table.shop_table.cart td.actions { border-bottom: 0 !important; padding-top: 14px !important; text-align: right; }
+.woocommerce-cart table.shop_table.cart td.actions .button { padding: 9px 18px !important; border-radius: 10px !important; background: #fff !important; color: var(--es-orange) !important; border: 1px solid var(--es-orange) !important; font-size: 13.5px !important; letter-spacing: 0 !important; text-transform: none !important; }
+.woocommerce-cart table.shop_table.cart td.actions .button:disabled { opacity: .45; }
+/* Cột phải: mã ưu đãi + thông tin đơn hàng, dính khi cuộn */
+.woocommerce-cart .cart-collaterals { width: auto !important; position: sticky; top: 20px; align-items: stretch !important; gap: 16px !important; }
+.woocommerce-cart .es-coupon-box { width: auto; padding: 16px 18px; }
+.woocommerce-cart .es-coupon-title { font-size: 16.5px !important; }
+.woocommerce-cart .es-coupon-note { font-size: 13px !important; margin-bottom: 10px !important; }
+.woocommerce-cart .es-coupon-form input.input-text, .woocommerce-cart .es-coupon-form .button { height: 42px; font-size: 14px !important; }
+.woocommerce-cart .es-coupon-form .button { padding: 0 18px !important; background: var(--es-orange) !important; }
+.woocommerce-cart .cart_totals { width: auto !important; padding: 16px 18px 18px; background: #fff; border: 1px solid var(--es-line); border-radius: 14px; }
+.woocommerce-cart .cart_totals h2 { margin: 0 0 10px !important; font-size: 17px !important; font-weight: 800 !important; color: var(--es-text) !important; }
+.woocommerce-cart .cart_totals table.shop_table { border: 0 !important; margin: 0 0 14px !important; }
+.woocommerce-cart .cart_totals table.shop_table th, .woocommerce-cart .cart_totals table.shop_table td { border: 0 !important; border-bottom: 1px solid #F0F0F0 !important; padding: 10px 0 !important; font-size: 14px !important; background: transparent !important; }
+.woocommerce-cart .cart_totals table.shop_table th { font-weight: 500 !important; color: #555 !important; width: 42%; }
+.woocommerce-cart .cart_totals table.shop_table td { text-align: right; }
+.woocommerce-cart .cart_totals .woocommerce-shipping-destination, .woocommerce-cart .cart_totals .shipping-calculator-button { font-size: 13px !important; }
+.woocommerce-cart .cart_totals tr.order-total th, .woocommerce-cart .cart_totals tr.order-total td { border-bottom: 0 !important; font-size: 15px !important; font-weight: 800 !important; color: var(--es-text) !important; }
+.woocommerce-cart .cart_totals tr.order-total td strong, .woocommerce-cart .cart_totals tr.order-total td .amount { color: #E8492C !important; font-size: 19px; }
+.woocommerce-cart .wc-proceed-to-checkout { padding: 0 !important; }
+.woocommerce-cart .wc-proceed-to-checkout a.checkout-button { display: block; margin: 0 !important; padding: 13px 16px !important; border-radius: 12px !important; background: #E8492C !important; color: #fff !important; font-size: 16px !important; font-weight: 800 !important; text-align: center; text-transform: uppercase; letter-spacing: .02em; }
+.woocommerce-cart .wc-proceed-to-checkout a.checkout-button:hover { background: #C93A20 !important; }
+.woocommerce-cart .entry-footer { display: none; }
+@media (max-width: 991px) {
+	.woocommerce-cart .entry-content > .woocommerce { grid-template-columns: 1fr; }
+	.woocommerce-cart .cart-collaterals { position: static; }
+}
+@media (max-width: 600px) {
+	.es-cart-ship { margin-left: 0; width: 100%; text-align: center; }
+	.woocommerce-cart .woocommerce-cart-form { padding: 6px 12px 12px; }
+}
+.woocommerce-cart .es-coupon-note { line-height: 1.5 !important; }
+
+/* ======================= Trang thanh toán: 2 cột gọn, chia khu vực rõ ràng ======================= */
+.woocommerce-checkout .entry-footer { display: none; }
+.es-steps { display: flex; gap: 0; list-style: none; margin: 0 0 18px !important; padding: 14px 18px !important; background: #fff; border: 1px solid var(--es-line); border-radius: 14px; counter-reset: none; }
+.es-steps li { flex: 1; display: flex; align-items: center; gap: 10px; margin: 0 !important; font-size: 14px; font-weight: 600; color: #9a9a9a; position: relative; }
+.es-steps li:not(:last-child)::after { content: ""; flex: 1; height: 2px; margin: 0 12px; background: #EAEAEA; border-radius: 2px; }
+.es-steps li a { display: flex; align-items: center; gap: 10px; color: inherit !important; text-decoration: none !important; }
+.es-steps span { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; flex: none; border-radius: 50%; background: #F0F0F0; color: #8a8a8a; font-size: 13px; font-weight: 800; }
+.es-steps li.is-done { color: var(--es-text); }
+.es-steps li.is-done span { background: #FFF1DE; color: #E8492C; }
+.es-steps li.is-done::after { background: #E8492C; }
+.es-steps li.is-current { color: #E8492C; }
+.es-steps li.is-current span { background: #E8492C; color: #fff; box-shadow: 0 0 0 4px rgba(232,73,44,.15); }
+/* Mã ưu đãi (dòng bấm mở) */
+.woocommerce-checkout .woocommerce-form-coupon-toggle .woocommerce-info { margin: 0 0 16px !important; padding: 12px 18px !important; border: 1.5px dashed #E8492C !important; border-radius: 12px; background: #FFF1DE !important; color: #3B0D11 !important; font-size: 14.5px !important; }
+.woocommerce-checkout .woocommerce-form-coupon-toggle .woocommerce-info::before { color: #E8492C !important; top: 50% !important; transform: translateY(-50%); }
+.woocommerce-checkout .woocommerce-form-coupon-toggle a { color: #E8492C !important; font-weight: 700; }
+.woocommerce-checkout form.checkout_coupon { margin: 0 0 16px !important; padding: 16px 18px !important; border: 1px solid var(--es-line) !important; border-radius: 12px; background: #fff; }
+.woocommerce-checkout form.checkout_coupon p:first-child { font-size: 14px; margin-bottom: 10px !important; }
+.woocommerce-checkout form.checkout_coupon .input-text { height: 42px; border: 1px solid #DDD !important; border-radius: 10px !important; padding: 0 14px !important; }
+.woocommerce-checkout form.checkout_coupon .button { height: 42px; padding: 0 20px !important; border-radius: 10px !important; background: var(--es-orange) !important; color: #fff !important; font-size: 14px !important; text-transform: none !important; letter-spacing: 0 !important; }
+/* Bố cục 2 cột */
+.woocommerce-checkout form.checkout.woocommerce-checkout { display: grid; grid-template-columns: minmax(0, 1fr) 400px; grid-template-rows: auto 1fr; gap: 0 24px; align-items: start; }
+.woocommerce-checkout #customer_details { grid-column: 1; grid-row: 1 / span 2; width: auto !important; margin: 0 !important; display: flex; flex-direction: column; gap: 16px; }
+.woocommerce-checkout #customer_details::before, .woocommerce-checkout #customer_details::after { display: none !important; }
+.woocommerce-checkout #customer_details .col-1, .woocommerce-checkout #customer_details .col-2 { float: none !important; width: auto !important; max-width: none !important; padding: 20px 22px !important; background: #fff; border: 1px solid var(--es-line); border-radius: 14px; box-sizing: border-box; }
+.woocommerce-checkout #order_review_heading { grid-column: 2; grid-row: 1; margin: 0 !important; padding: 18px 20px 4px !important; background: #fff; border: 1px solid var(--es-line); border-bottom: 0; border-radius: 14px 14px 0 0; }
+.woocommerce-checkout #order_review { grid-column: 2; grid-row: 2; width: auto !important; float: none !important; padding: 8px 20px 20px !important; background: #fff; border: 1px solid var(--es-line); border-top: 0; border-radius: 0 0 14px 14px; }
+/* Tiêu đề khu vực */
+.woocommerce-checkout .woocommerce-billing-fields h3, .woocommerce-checkout .woocommerce-shipping-fields h3, .woocommerce-checkout #order_review_heading, .woocommerce-checkout .woocommerce-additional-fields h3 {
+	position: relative; font-size: 17px !important; font-weight: 800 !important; color: var(--es-text) !important; line-height: 1.4 !important; text-transform: none !important; letter-spacing: 0 !important;
+}
+.woocommerce-checkout .woocommerce-billing-fields h3, .woocommerce-checkout .woocommerce-additional-fields h3 { margin: 0 0 14px !important; padding-left: 12px; border-left: 4px solid #E8492C; }
+.woocommerce-checkout .woocommerce-shipping-fields h3 { margin: 0 0 6px !important; }
+.woocommerce-checkout .woocommerce-shipping-fields h3 label { display: flex; align-items: center; gap: 10px; font-size: 15px !important; font-weight: 700 !important; cursor: pointer; }
+.woocommerce-checkout .woocommerce-shipping-fields h3 input[type=checkbox] { width: 18px; height: 18px; accent-color: #E8492C; margin: 0 !important; }
+/* Ô nhập */
+.woocommerce-checkout .form-row { margin: 0 0 12px !important; padding: 0 !important; }
+.woocommerce-checkout .form-row label { margin-bottom: 5px !important; font-size: 13.5px !important; font-weight: 600 !important; color: #444 !important; line-height: 1.4 !important; }
+.woocommerce-checkout .form-row .required { color: #E8492C !important; }
+.woocommerce-checkout .form-row input.input-text, .woocommerce-checkout .form-row select, .woocommerce-checkout .form-row textarea, .woocommerce-checkout .select2-container .select2-selection--single {
+	width: 100%; height: 44px; box-sizing: border-box; padding: 0 14px !important; border: 1px solid #DCDCDC !important; border-radius: 10px !important; background: #fff !important; font-size: 14.5px !important; box-shadow: none !important; }
+.woocommerce-checkout .form-row textarea { height: 92px !important; padding: 10px 14px !important; line-height: 1.5 !important; }
+.woocommerce-checkout .form-row input.input-text:focus, .woocommerce-checkout .form-row textarea:focus { border-color: #E8492C !important; outline: 2px solid rgba(232,73,44,.18); }
+.woocommerce-checkout .form-row .woocommerce-input-wrapper strong { display: inline-block; padding: 10px 0; font-size: 14.5px; }
+.woocommerce-checkout .woocommerce-invalid input.input-text { border-color: #d63638 !important; }
+/* Tóm tắt đơn hàng */
+.woocommerce-checkout #order_review table.shop_table { border: 0 !important; margin: 0 0 16px !important; border-collapse: collapse !important; }
+.woocommerce-checkout #order_review table.shop_table th, .woocommerce-checkout #order_review table.shop_table td { border: 0 !important; border-bottom: 1px solid #F0F0F0 !important; padding: 10px 0 !important; font-size: 14px !important; background: transparent !important; vertical-align: top; }
+.woocommerce-checkout #order_review table.shop_table thead th { font-size: 12.5px !important; font-weight: 600 !important; color: var(--es-muted) !important; text-transform: uppercase; }
+.woocommerce-checkout #order_review table.shop_table td.product-name { color: var(--es-text) !important; font-weight: 600; line-height: 1.45; padding-right: 10px !important; }
+.woocommerce-checkout #order_review table.shop_table td.product-name .product-quantity { color: #E8492C; font-weight: 700; }
+.woocommerce-checkout #order_review table.shop_table td:last-child, .woocommerce-checkout #order_review table.shop_table th:last-child { text-align: right; }
+.woocommerce-checkout #order_review table.shop_table tfoot th { font-weight: 500 !important; color: #555 !important; text-align: left !important; }
+.woocommerce-checkout #order_review tr.order-total th, .woocommerce-checkout #order_review tr.order-total td { border-bottom: 0 !important; font-size: 15px !important; font-weight: 800 !important; color: var(--es-text) !important; }
+.woocommerce-checkout #order_review tr.order-total .amount { color: #E8492C; font-size: 19px; }
+/* Phương thức thanh toán */
+.woocommerce-checkout #payment { background: transparent !important; border-radius: 0 !important; }
+.woocommerce-checkout #payment ul.payment_methods { margin: 0 0 14px !important; padding: 0 !important; border: 0 !important; }
+.woocommerce-checkout #payment ul.payment_methods li { margin: 0 0 8px !important; padding: 12px 14px !important; border: 1.5px solid #E8492C; border-radius: 12px; background: #FFF8F1; list-style: none; font-size: 14.5px !important; }
+.woocommerce-checkout #payment ul.payment_methods li label { font-weight: 700 !important; color: var(--es-text) !important; }
+.woocommerce-checkout #payment ul.payment_methods li input[type=radio] { accent-color: #E8492C; }
+.woocommerce-checkout #payment div.payment_box { margin: 10px 0 0 !important; padding: 10px 12px !important; border-radius: 8px; background: #fff !important; color: #555 !important; font-size: 13.5px !important; line-height: 1.55; }
+.woocommerce-checkout #payment div.payment_box::before { display: none !important; }
+.woocommerce-checkout #payment div.form-row.place-order { margin: 0 !important; padding: 0 !important; }
+.woocommerce-checkout .woocommerce-privacy-policy-text p, .woocommerce-checkout .woocommerce-terms-and-conditions-wrapper { font-size: 12.5px !important; line-height: 1.55 !important; color: #777 !important; }
+.woocommerce-checkout #place_order { width: 100% !important; float: none !important; margin-top: 10px !important; padding: 14px 16px !important; border: 0 !important; border-radius: 12px !important; background: #E8492C !important; color: #fff !important; font-size: 16px !important; font-weight: 800 !important; text-transform: uppercase; letter-spacing: .02em; }
+.woocommerce-checkout #place_order:hover { background: #C93A20 !important; }
+@media (min-width: 992px) { .woocommerce-checkout #order_review_heading, .woocommerce-checkout #order_review { position: relative; } }
+@media (max-width: 991px) {
+	.woocommerce-checkout form.checkout.woocommerce-checkout { grid-template-columns: 1fr; gap: 0; }
+	.woocommerce-checkout #customer_details { grid-row: auto; margin-bottom: 16px !important; }
+	.woocommerce-checkout #order_review_heading, .woocommerce-checkout #order_review { grid-column: 1; grid-row: auto; }
+}
+@media (max-width: 600px) {
+	.es-steps { padding: 12px !important; }
+	.es-steps li { font-size: 0; gap: 0; }
+	.es-steps li.is-current { font-size: 13px; gap: 8px; }
+	.woocommerce-checkout .form-row-first, .woocommerce-checkout .form-row-last { width: 100% !important; float: none !important; }
+	.woocommerce-checkout #customer_details .col-1, .woocommerce-checkout #customer_details .col-2 { padding: 16px !important; }
+}
+.woocommerce-checkout .woocommerce-form-coupon-toggle .woocommerce-info { padding-left: 46px !important; position: relative; }
+.woocommerce-checkout .woocommerce-form-coupon-toggle .woocommerce-info::before { left: 16px !important; }
+
+/* ======================= Tài khoản: Đăng nhập / Đăng ký ======================= */
+.woocommerce-account .entry-footer { display: none; }
+.es-auth { display: grid; grid-template-columns: 0.95fr 1.05fr; max-width: 980px; margin: 8px auto 12px; background: #fff; border: 1px solid var(--es-line); border-radius: 20px; overflow: hidden; box-shadow: 0 18px 40px rgba(59,13,17,.07); }
+.es-auth-side { position: relative; padding: 40px 36px; background: radial-gradient(circle at 85% 12%, rgba(255,255,255,.55) 0, rgba(255,255,255,0) 40%), linear-gradient(150deg, #FFF1DE 0%, #FFE2C9 100%); color: #3B0D11; }
+.es-auth-logo { display: block; width: 104px; height: auto; margin-bottom: 22px; }
+.es-auth-title { margin: 0 0 10px !important; font-size: 25px !important; font-weight: 800 !important; line-height: 1.3 !important; color: #3B0D11 !important; text-transform: none !important; }
+.es-auth-lead { margin: 0 0 22px !important; font-size: 15px !important; line-height: 1.6 !important; color: #6B4B45 !important; }
+.es-auth-perks { list-style: none; margin: 0 0 26px !important; padding: 0 !important; display: grid; gap: 12px; }
+.es-auth-perks li { display: flex; align-items: center; gap: 12px; margin: 0 !important; font-size: 14.5px; font-weight: 600; color: #3B0D11; }
+.es-auth-perks span { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; flex: none; border-radius: 10px; background: #fff; box-shadow: 0 4px 10px rgba(232,73,44,.12); font-size: 17px; }
+.es-auth-help { margin: 0 !important; font-size: 13.5px !important; color: #6B4B45 !important; }
+.es-auth-help a { color: #E8492C !important; font-weight: 700; text-decoration: none !important; }
+.es-auth-main { padding: 34px 38px 30px; }
+.es-auth-tabs { display: flex; gap: 6px; margin-bottom: 22px; padding: 5px; background: #F5F5F5; border-radius: 12px; }
+.es-auth-tabs button { flex: 1; padding: 10px 12px !important; border: 0 !important; border-radius: 9px !important; background: transparent !important; color: #777 !important; font-size: 15px !important; font-weight: 700 !important; text-transform: none !important; letter-spacing: 0 !important; cursor: pointer; box-shadow: none !important; }
+.es-auth-tabs button.is-active { background: #fff !important; color: #E8492C !important; box-shadow: 0 2px 8px rgba(0,0,0,.08) !important; }
+.es-auth #customer_login { display: block; margin: 0 !important; width: auto; }
+.es-auth #customer_login::before, .es-auth #customer_login::after { display: none !important; }
+.es-auth #customer_login .u-column1, .es-auth #customer_login .u-column2 { float: none !important; width: auto !important; max-width: none !important; padding: 0 !important; margin: 0 !important; }
+.es-auth.has-register #customer_login .u-column2 { display: none; }
+.es-auth.has-register.show-register #customer_login .u-column1 { display: none; }
+.es-auth.has-register.show-register #customer_login .u-column2 { display: block; }
+.es-auth.has-register #customer_login h2 { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.es-auth:not(.has-register) #customer_login h2 { margin: 0 0 18px !important; font-size: 22px !important; font-weight: 800 !important; color: var(--es-text) !important; }
+.es-auth form.woocommerce-form { margin: 0 !important; padding: 0 !important; border: 0 !important; }
+.es-auth .form-row { margin: 0 0 14px !important; padding: 0 !important; }
+.es-auth .form-row label { display: block; margin-bottom: 6px !important; font-size: 13.5px !important; font-weight: 600 !important; color: #444 !important; }
+.es-auth .form-row label .required { color: #E8492C; }
+.es-auth .form-row input.input-text { width: 100%; height: 46px; box-sizing: border-box; padding: 0 14px !important; border: 1px solid #DCDCDC !important; border-radius: 10px !important; background: #fff !important; font-size: 15px !important; box-shadow: none !important; }
+.es-auth .form-row input.input-text:focus { border-color: #E8492C !important; outline: 2px solid rgba(232,73,44,.18); }
+.es-auth .es-has-eye { position: relative; display: block; }
+.es-auth .es-has-eye input.input-text { padding-right: 60px !important; }
+.es-auth .es-eye { position: absolute; right: 8px; bottom: 8px; height: 30px; padding: 0 10px !important; border: 0 !important; border-radius: 8px !important; background: #F4F4F4 !important; color: #555 !important; font-size: 12.5px !important; font-weight: 700 !important; text-transform: none !important; letter-spacing: 0 !important; cursor: pointer; }
+.es-auth .woocommerce-form-login .form-row:not(.form-row-wide) { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.es-auth .woocommerce-form-login__rememberme { display: inline-flex !important; align-items: center; gap: 8px; margin: 0 !important; font-weight: 500 !important; cursor: pointer; }
+.es-auth .woocommerce-form-login__rememberme input { accent-color: #E8492C; width: 16px; height: 16px; }
+.es-auth form .button { width: 100%; margin: 4px 0 0 !important; padding: 13px 16px !important; border: 0 !important; border-radius: 12px !important; background: #E8492C !important; color: #fff !important; font-size: 16px !important; font-weight: 800 !important; text-transform: none !important; letter-spacing: 0 !important; float: none !important; }
+.es-auth form .button:hover { background: #C93A20 !important; }
+.es-auth .woocommerce-form-login .form-row:not(.form-row-wide) .button { order: 3; flex-basis: 100%; }
+.es-auth .lost_password { margin: 12px 0 0 !important; text-align: right; font-size: 14px; }
+.es-auth .lost_password a, .es-auth .es-auth-switch a { color: #E8492C !important; font-weight: 700; text-decoration: none !important; }
+.es-auth .es-auth-switch { margin: 18px 0 0 !important; padding-top: 16px; border-top: 1px solid #F0F0F0; text-align: center; font-size: 14px !important; color: #666 !important; }
+.es-auth .woocommerce-form-register > p:not(.form-row), .es-auth .woocommerce-privacy-policy-text p { font-size: 13px !important; line-height: 1.55 !important; color: #777 !important; }
+@media (max-width: 820px) {
+	.es-auth { grid-template-columns: 1fr; border-radius: 16px; }
+	.es-auth-side { padding: 24px 22px; }
+	.es-auth-logo { width: 84px; margin-bottom: 12px; }
+	.es-auth-title { font-size: 20px !important; }
+	.es-auth-perks { grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px !important; }
+	.es-auth-perks li { font-size: 13px; }
+	.es-auth-main { padding: 22px 20px 24px; }
+}
+@media (max-width: 420px) { .es-auth-perks { grid-template-columns: 1fr; } }
+/* Quên mật khẩu / đặt lại mật khẩu: cùng phong cách thẻ */
+.woocommerce-account form.lost_reset_password { max-width: 520px; margin: 8px auto !important; padding: 28px 30px !important; background: #fff; border: 1px solid var(--es-line) !important; border-radius: 18px; }
+.woocommerce-account form.lost_reset_password .form-row { float: none !important; width: 100% !important; }
+.woocommerce-account form.lost_reset_password input.input-text { width: 100%; height: 46px; padding: 0 14px !important; border: 1px solid #DCDCDC !important; border-radius: 10px !important; }
+.woocommerce-account form.lost_reset_password .button { width: 100%; padding: 13px !important; border-radius: 12px !important; background: #E8492C !important; color: #fff !important; font-weight: 800 !important; text-transform: none !important; }
+
+/* ======================= Tài khoản: sau khi đăng nhập ======================= */
+.woocommerce-account .woocommerce-MyAccount-navigation { width: 260px !important; float: left; }
+.woocommerce-account .woocommerce-MyAccount-content { width: calc(100% - 288px) !important; float: right; }
+.woocommerce-account .woocommerce-MyAccount-navigation ul { list-style: none; margin: 0 !important; padding: 10px !important; background: #fff; border: 1px solid var(--es-line); border-radius: 16px; }
+.woocommerce-account .woocommerce-MyAccount-navigation li { margin: 0 0 4px !important; padding: 0 !important; border: 0 !important; background: none !important; }
+.woocommerce-account .woocommerce-MyAccount-navigation li a { display: flex !important; align-items: center; gap: 10px; padding: 11px 14px !important; border-radius: 10px; background: transparent !important; color: #333 !important; font-size: 14.5px !important; font-weight: 600 !important; text-decoration: none !important; }
+.woocommerce-account .woocommerce-MyAccount-navigation li a::before { width: 20px; text-align: center; font-size: 16px; }
+.woocommerce-account .woocommerce-MyAccount-navigation-link--dashboard a::before { content: "🏠"; }
+.woocommerce-account .woocommerce-MyAccount-navigation-link--orders a::before { content: "📦"; }
+.woocommerce-account .woocommerce-MyAccount-navigation-link--downloads a::before { content: "⬇️"; }
+.woocommerce-account .woocommerce-MyAccount-navigation-link--edit-address a::before { content: "📍"; }
+.woocommerce-account .woocommerce-MyAccount-navigation-link--edit-account a::before { content: "👤"; }
+.woocommerce-account .woocommerce-MyAccount-navigation-link--customer-logout a::before { content: "↩"; }
+.woocommerce-account .woocommerce-MyAccount-navigation li a:hover { background: #FFF6EC !important; color: #E8492C !important; }
+.woocommerce-account .woocommerce-MyAccount-navigation li.is-active a { background: #FFF1DE !important; color: #E8492C !important; box-shadow: inset 3px 0 0 #E8492C; }
+.woocommerce-account .woocommerce-MyAccount-navigation-link--customer-logout { margin-top: 6px !important; padding-top: 6px !important; border-top: 1px solid #F0F0F0 !important; }
+.woocommerce-account .woocommerce-MyAccount-content { padding: 24px 26px; background: #fff; border: 1px solid var(--es-line); border-radius: 16px; box-sizing: border-box; font-size: 15px; line-height: 1.65; }
+.woocommerce-account .woocommerce-MyAccount-content > p:first-of-type { font-size: 16px; }
+.woocommerce-account .woocommerce-MyAccount-content a { color: #E8492C; }
+.es-acc-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+.es-acc-tile { display: grid; grid-template-columns: 44px 1fr; grid-template-rows: auto auto; column-gap: 12px; align-items: center; padding: 16px; border: 1px solid #EEE; border-radius: 14px; background: #FAFAFA; text-decoration: none !important; transition: border-color .2s, box-shadow .2s, background .2s; }
+.es-acc-tile:hover { border-color: #E8492C; background: #fff; box-shadow: 0 6px 18px rgba(232,73,44,.1); }
+.es-acc-ico { grid-row: 1 / span 2; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: #FFF1DE; font-size: 20px; }
+.es-acc-tile strong { color: var(--es-text); font-size: 15px; }
+.es-acc-tile small { color: var(--es-muted); font-size: 13px; }
+.es-acc-shop { background: #FFF1DE; border-color: #FFD9BE; }
+.es-acc-shop .es-acc-ico { background: #fff; }
+@media (max-width: 860px) {
+	.woocommerce-account .woocommerce-MyAccount-navigation, .woocommerce-account .woocommerce-MyAccount-content { width: 100% !important; float: none; }
+	.woocommerce-account .woocommerce-MyAccount-navigation { margin-bottom: 16px; }
+	.woocommerce-account .woocommerce-MyAccount-navigation ul { display: flex; gap: 6px; overflow-x: auto; padding: 8px !important; }
+	.woocommerce-account .woocommerce-MyAccount-navigation li { margin: 0 !important; flex: none; }
+	.woocommerce-account .woocommerce-MyAccount-navigation-link--customer-logout { margin: 0 !important; padding: 0 !important; border: 0 !important; }
+	.woocommerce-account .woocommerce-MyAccount-content { padding: 18px; }
+}
+@media (max-width: 520px) { .es-acc-tiles { grid-template-columns: 1fr; } }
+.es-auth .woocommerce-form-login .form-row:not(.form-row-wide) { justify-content: flex-start; }
+.woocommerce-account .woocommerce-MyAccount-navigation li a { width: 100%; box-sizing: border-box; white-space: nowrap; }
+
+/* ===== 4 banner mới (tổng 9), mỗi hãng một màu chủ đạo, không trùng nhau ===== */
+/* Samsung Galaxy: xanh dương nhạt, điểm nhấn xanh Samsung */
+.es-bn--samsung { --bn-bg: linear-gradient(120deg, #F0F3FF 0%, #D7DFFF 100%); --bn-title: #0B1B4D; --bn-tag-bg: rgba(20,40,160,.10); --bn-tag: #1428A0; --bn-price: #1428A0; --bn-old: #5B6488; --bn-off-bg: #0B1B4D; --bn-off: #FFFFFF; --bn-btn: #1428A0; --bn-btn-hover: #0F1F80; --bn-btn-text: #FFFFFF; }
+/* Sennheiser: xanh lá xô thơm dịu, chữ xanh rêu đậm */
+.es-bn--sennheiser { --bn-bg: linear-gradient(120deg, #F1F7F1 0%, #D2E6D5 100%); --bn-title: #12301F; --bn-tag-bg: rgba(30,91,58,.12); --bn-tag: #1E5B3A; --bn-price: #1E6B42; --bn-old: #5D7464; --bn-off-bg: #12301F; --bn-off: #FFFFFF; --bn-btn: #1E6B42; --bn-btn-hover: #175634; --bn-btn-text: #FFFFFF; }
+/* HyperX: nền tối đỏ thẫm, điểm nhấn đỏ HyperX */
+.es-bn--hyperx { --bn-bg: linear-gradient(120deg, #17090C 0%, #3B0E16 100%); --bn-title: #FFFFFF; --bn-tag-bg: rgba(255,90,110,.16); --bn-tag: #FFB3BE; --bn-price: #FF6B80; --bn-old: #B39BA0; --bn-off-bg: #FFFFFF; --bn-off: #17090C; --bn-btn: #E31B3B; --bn-btn-hover: #C2142F; --bn-btn-text: #FFFFFF; }
+/* KZ: nền tối xanh ngọc (dòng in-ear trong suốt), điểm nhấn cyan */
+.es-bn--kz { --bn-bg: linear-gradient(120deg, #08232B 0%, #0E3F4C 100%); --bn-title: #FFFFFF; --bn-tag-bg: rgba(46,196,214,.16); --bn-tag: #9BE9F2; --bn-price: #5FD8E6; --bn-old: #93AEB4; --bn-off-bg: #FFFFFF; --bn-off: #08232B; --bn-btn: #13A3B8; --bn-btn-hover: #0F8798; --bn-btn-text: #FFFFFF; }
+@media (max-width: 600px) {
+	.es-steps li { flex: 1 1 auto; }
+	.es-steps li.is-current { flex: 0 0 auto; white-space: nowrap; }
+	.es-steps li:not(:last-child)::after { margin: 0 8px; min-width: 16px; }
+}
+
+/* ======================= Khối "Cam kết sản phẩm" dưới ảnh ======================= */
+.single-product div.product .earshop-pcommit {
+	float: left;
+	clear: left;
+	width: 48%;
+	margin: 0 0 24px;
+	padding: 16px 18px 18px;
+	background: #fff;
+	border: 1px solid var(--es-line);
+	border-radius: 14px;
+	box-sizing: border-box;
+	font-family: "Be Vietnam Pro", Arial, sans-serif;
+}
+.earshop-pcommit__title {
+	margin: 0 0 12px !important;
+	font-size: 17px !important;
+	font-weight: 700 !important;
+	color: var(--es-text);
+}
+.earshop-pcommit__list {
+	list-style: none;
+	margin: 0 !important;
+	padding: 0 !important;
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 10px 16px;
+}
+.earshop-pcommit__list li {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	margin: 0;
+	font-size: 13.5px;
+	line-height: 1.5;
+	color: var(--es-text);
+}
+.earshop-pcommit__icon {
+	flex: 0 0 36px;
+	height: 36px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 10px;
+	background: #FFF1DE;
+	color: var(--es-orange);
+}
+.earshop-pcommit__icon svg { width: 20px !important; height: 20px !important; }
+.earshop-pcommit__text { padding-top: 2px; }
+.earshop-pcommit__text b { font-weight: 600; }
+.earshop-pcommit__text a {
+	color: var(--es-orange);
+	font-weight: 500;
+	white-space: nowrap;
+	text-decoration: none;
+}
+.earshop-pcommit__text a:hover { text-decoration: underline; }
+@media (max-width: 1199px) {
+	.earshop-pcommit__list { grid-template-columns: 1fr; }
+}
+@media (max-width: 767px) {
+	.single-product div.product .earshop-pcommit {
+		float: none;
+		width: 100%;
+		margin: 0 0 20px;
+		padding: 14px;
+	}
+	.earshop-pcommit__list { grid-template-columns: 1fr; gap: 10px; }
+}
+
+/* ======================= "Nghe là mê" căn giữa dưới chữ wipo ======================= */
+#masthead .site-branding { display: inline-flex !important; flex-direction: column; align-items: center; text-align: center !important; }
+#masthead .site-branding-text { width: 100%; text-align: center !important; }
+#masthead .site-description {
+	display: inline-block;
+	margin: 5px 0 0 !important;
+	padding: 2px 10px;
+	border-radius: 999px;
+	background: #3B0D11;
+	color: #FFF1DE !important;
+	font-size: 12px !important;
+	font-weight: 700 !important;
+	line-height: 1.5 !important;
+	letter-spacing: .02em;
+	white-space: nowrap;
+}
+
+/* ======================= Tiêu đề trang: chỉ tên trang ======================= */
+.box-image .page-header > span,
+.box-image .page-header .page-breadrumb,
+.box-image .page-header .woocommerce-breadcrumb { display: none !important; }
+.box-image .page-header h1 { text-transform: none !important; margin-bottom: 0 !important; }
+
+/* ======================= Header dính khi cuộn (kiểu CellphoneS) ======================= */
+#masthead.es-stuck #top-header {
+	position: fixed;
+	top: var(--es-adminbar, 0px);
+	left: 0;
+	right: 0;
+	z-index: 9990;
+	padding: 8px 0 !important;
+	background: rgba(210, 219, 221, .96);
+	box-shadow: 0 6px 18px rgba(59, 13, 17, .12);
+	animation: es-drop .22s ease-out;
+}
+@keyframes es-drop { from { transform: translateY(-100%); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { #masthead.es-stuck #top-header { animation: none; } }
+#masthead.es-stuck .header-bg {
+	grid-template-columns: auto minmax(0, 1fr) !important;
+	grid-template-areas: "logo details" !important;
+	padding: 8px 18px !important;
+	row-gap: 0 !important;
+}
+#masthead.es-stuck .header-bg > div:nth-child(2),
+#masthead.es-stuck .site-branding-text { display: none !important; }
+#masthead.es-stuck .site-branding-logo img { max-height: 40px !important; width: auto; }
+@media (max-width: 767px) {
+	#masthead.es-stuck #top-header { padding: 6px 0 !important; }
+	#masthead.es-stuck .header-bg { grid-template-columns: minmax(0, 1fr) !important; grid-template-areas: "details" !important; padding: 8px 10px !important; }
+	#masthead.es-stuck .header-bg > div:nth-child(1),
+	#masthead.es-stuck .es-head-login,
+	#masthead.es-stuck .product-cart .es-head-label { display: none !important; }
+	#masthead.es-stuck .header-details { flex-wrap: nowrap !important; gap: 8px; }
+	#masthead.es-stuck .header-product-search { flex: 1 1 auto !important; }
+	#masthead.es-stuck .product-cart { flex: 0 0 48px !important; }
+	#masthead.es-stuck .product-cart > a { width: 48px !important; padding: 0 !important; }
+}
+
+/* ======================= Trang chủ: cột danh mục bên trái (máy tính bảng / điện thoại) ======================= */
+@media (max-width: 991px) {
+	.es-cat-menu { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: visible; }
+}
+@media (max-width: 600px) {
+	.es-cat-menu { grid-template-columns: 1fr 1fr; }
+}
+
+/* ======================= Trang Sản phẩm: khung "Sản phẩm mới" nằm ngang ở đầu trang ======================= */
+.es-new-strip {
+	clear: both;
+	margin: 0 0 28px !important;
+	padding: 22px 22px 24px;
+	border-radius: 20px;
+	background: #FFF1DE;
+	font-family: "Be Vietnam Pro", Arial, sans-serif;
+}
+.es-new-strip .es-new-head { display: flex; align-items: flex-end; justify-content: space-between; margin: 0 0 16px; }
+.es-new-strip .es-new-title {
+	position: relative;
+	margin: 0 !important;
+	padding: 0 0 10px !important;
+	font-family: inherit !important;
+	font-size: 22px !important;
+	font-weight: 800 !important;
+	line-height: 1.25 !important;
+	text-transform: uppercase;
+	color: var(--es-text) !important;
+}
+.es-new-strip .es-new-title::after { content: ""; position: absolute; left: 0; bottom: 0; width: 56px; height: 4px; border-radius: 2px; background: var(--es-orange); }
+.es-new-strip .product_list_widget {
+	list-style: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	gap: 16px;
+}
+.es-new-strip .product_list_widget li {
+	position: relative;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	column-gap: 8px;
+	row-gap: 2px;
+	margin: 0 !important;
+	padding: 14px 14px 16px !important;
+	border: 0 !important;
+	border-radius: 16px;
+	background: #fff;
+	box-shadow: 0 1px 8px rgba(0, 0, 0, .06);
+	transition: box-shadow .2s ease, transform .2s ease;
+}
+.es-new-strip .product_list_widget li::before,
+.es-new-strip .product_list_widget li::after { display: none !important; content: none !important; }
+.es-new-strip .product_list_widget li:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(59, 13, 17, .12); }
+.es-new-strip .product_list_widget li > a { flex: 0 0 100%; display: block; text-decoration: none !important; color: var(--es-text) !important; }
+.es-new-strip .product_list_widget li img {
+	display: block;
+	width: 100% !important;
+	height: auto !important;
+	aspect-ratio: 1 / 1;
+	margin: 0 0 12px !important;
+	float: none !important;
+	object-fit: contain;
+	padding: 6px;
+	box-sizing: border-box;
+	background: #fff;
+	border: 1px solid #F0F0F0;
+	border-radius: 12px;
+	box-shadow: none !important;
+}
+.es-new-strip .product_list_widget .product-title {
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	min-height: 2.8em;
+	margin-bottom: 6px;
+	font-size: 14.5px;
+	font-weight: 700;
+	line-height: 1.4;
+	text-transform: none !important;
+	transition: color .15s ease;
+}
+.es-new-strip .product_list_widget li > a:hover .product-title { color: var(--es-orange); }
+.es-new-strip .product_list_widget li > ins,
+.es-new-strip .product_list_widget li > del { display: inline-block !important; margin: 0 !important; padding: 0 !important; float: none !important; width: auto !important; line-height: 1.4; }
+.es-new-strip .product_list_widget ins { order: 1; background: none; text-decoration: none; }
+.es-new-strip .product_list_widget del { order: 2; opacity: 1; }
+.es-new-strip .product_list_widget ins .amount,
+.es-new-strip .product_list_widget li > .amount { font-size: 16px; font-weight: 800; color: var(--es-orange); }
+.es-new-strip .product_list_widget del .amount { font-size: 12.5px; font-weight: 500; color: var(--es-muted); }
+@media (max-width: 1199px) {
+	.es-new-strip .product_list_widget { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+	.es-new-strip .product_list_widget li:nth-child(n+5) { display: none; }
+}
+/* Điện thoại / máy tính bảng nhỏ: vuốt ngang */
+@media (max-width: 767px) {
+	.es-new-strip { margin-bottom: 22px !important; padding: 16px 0 18px; border-radius: 16px; }
+	.es-new-strip .es-new-head { padding: 0 16px; margin-bottom: 12px; }
+	.es-new-strip .es-new-title { font-size: 19px !important; }
+	.es-new-strip .product_list_widget {
+		display: flex;
+		gap: 12px;
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		padding: 2px 16px 8px !important;
+		scrollbar-width: none;
+	}
+	.es-new-strip .product_list_widget::-webkit-scrollbar { display: none; }
+	.es-new-strip .product_list_widget li,
+	.es-new-strip .product_list_widget li:nth-child(n+5) { display: flex; flex: 0 0 62%; scroll-snap-align: start; padding: 12px !important; }
+}
+
+/* "Sản phẩm mới" thành slider: 8 sản phẩm, thấy 5 (máy tính) / 4 (tablet) / 2 (điện thoại), tự trượt mỗi 5 giây */
+.es-new-strip { position: relative; overflow: hidden; }
+.es-new-strip .product_list_widget {
+	display: flex !important;
+	flex-wrap: nowrap !important;
+	gap: 16px;
+	overflow: visible !important;
+	transition: transform .6s cubic-bezier(.22, .61, .36, 1);
+	will-change: transform;
+}
+.es-new-strip .product_list_widget li,
+.es-new-strip .product_list_widget li:nth-child(n+5) { display: flex !important; flex: 0 0 calc((100% - 64px) / 5); min-width: 0; }
+.es-new-nav { display: flex; gap: 8px; }
+.es-new-nav button {
+	width: 38px; height: 38px; padding: 0 !important;
+	display: inline-flex; align-items: center; justify-content: center;
+	border: 0 !important; border-radius: 50%;
+	background: #fff !important; color: var(--es-text) !important;
+	font-size: 24px; line-height: 1; cursor: pointer;
+	box-shadow: 0 2px 10px rgba(0, 0, 0, .1);
+	transition: background .2s, color .2s;
+}
+.es-new-nav button:hover { background: var(--es-orange) !important; color: #fff !important; }
+.es-new-nav button:focus-visible { outline: 2px solid #3B0D11; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .es-new-strip .product_list_widget { transition: none; } }
+@media (max-width: 1199px) {
+	.es-new-strip .product_list_widget li,
+	.es-new-strip .product_list_widget li:nth-child(n+5) { flex-basis: calc((100% - 48px) / 4); }
+}
+@media (max-width: 767px) {
+	.es-new-strip { padding: 16px 14px 18px; }
+	.es-new-strip .es-new-head { padding: 0; }
+	.es-new-strip .product_list_widget { gap: 12px; padding: 0 !important; scroll-snap-type: none; }
+	.es-new-strip .product_list_widget li,
+	.es-new-strip .product_list_widget li:nth-child(n+5) { flex-basis: calc((100% - 12px) / 2); padding: 10px !important; }
+	.es-new-nav button { width: 34px; height: 34px; font-size: 22px; }
+}
+.es-new-strip { overflow: visible; }
+.es-new-viewport { overflow: hidden; margin: -6px -2px -12px; padding: 6px 2px 12px; }
+
+/* ======================= Liên hệ: thông tin + form Contact Form 7 (2 cột) ======================= */
+.earshop-contact .es-contact-grid {
+	max-width: 960px;
+	display: grid;
+	grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+	gap: 20px;
+	align-items: start;
+}
+.es-contact-form {
+	background: #fff;
+	border: 1px solid var(--es-line);
+	border-radius: 14px;
+	padding: 24px 26px;
+	box-shadow: 0 2px 12px rgba(0, 0, 0, .05);
+}
+.earshop-contact .es-contact-form h2 { margin: 0 0 6px !important; }
+.es-contact-form .es-form-note { margin: 0 0 16px; font-size: 13.5px; color: var(--es-muted); line-height: 1.5; }
+.es-contact-form .wpcf7-form p { margin: 0 !important; }
+.es-contact-form .wpcf7-form br { display: none; }
+.es-contact-form .es-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+.es-contact-form label { display: block; margin: 0 0 14px; font-size: 13.5px; font-weight: 600; color: var(--es-text); }
+.es-contact-form .wpcf7-form-control-wrap { display: block; margin-top: 6px; }
+.es-contact-form input[type=text],
+.es-contact-form input[type=email],
+.es-contact-form input[type=tel],
+.es-contact-form textarea {
+	width: 100% !important;
+	box-sizing: border-box;
+	padding: 11px 14px !important;
+	font: inherit;
+	font-size: 14.5px;
+	font-weight: 400;
+	color: var(--es-text);
+	background: #FAFAFA !important;
+	border: 1px solid #DADADA !important;
+	border-radius: 10px !important;
+	box-shadow: none !important;
+	transition: border-color .15s, box-shadow .15s, background .15s;
+}
+.es-contact-form textarea { height: 130px; resize: vertical; }
+.es-contact-form input:focus,
+.es-contact-form textarea:focus { outline: 0; background: #fff !important; border-color: var(--es-orange) !important; box-shadow: 0 0 0 3px rgba(197, 85, 35, .15) !important; }
+.es-contact-form .wpcf7-submit {
+	width: 100%;
+	padding: 13px 16px !important;
+	border: 0 !important;
+	border-radius: 12px !important;
+	background: #E8492C !important;
+	color: #fff !important;
+	font-size: 15px !important;
+	font-weight: 800 !important;
+	text-transform: none !important;
+	cursor: pointer;
+	transition: background .2s;
+}
+.es-contact-form .wpcf7-submit:hover { background: var(--es-orange-dark) !important; }
+.es-contact-form .wpcf7-spinner { display: block; margin: 8px auto 0; }
+.es-contact-form .wpcf7-not-valid { border-color: #D93025 !important; }
+.es-contact-form .wpcf7-not-valid-tip { margin-top: 4px; font-size: 12.5px; font-weight: 500; color: #D93025; }
+.es-contact-form .wpcf7-response-output { margin: 14px 0 0 !important; padding: 10px 14px !important; border-radius: 10px; font-size: 13.5px; }
+.es-contact-form .wpcf7-form.sent .wpcf7-response-output { border-color: #1E8E3E !important; background: #E6F4EA; color: #1E5E2E; }
+.es-contact-form .wpcf7-form.invalid .wpcf7-response-output,
+.es-contact-form .wpcf7-form.failed .wpcf7-response-output { border-color: #D93025 !important; background: #FCE8E6; color: #A50E0E; }
+@media (max-width: 860px) {
+	.earshop-contact .es-contact-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+	.es-contact-form { padding: 18px 16px; }
+	.es-contact-form .es-form-row { grid-template-columns: 1fr; }
+}
+.es-contact-form .es-form-row > p { display: contents; }
+.earshop-contact .es-contact-form h2 { border-left: 0 !important; padding-left: 0 !important; }
+
+/* Liên hệ – bố cục: trái = thông tin + bản đồ, phải = form (cao bằng cả cột trái) */
+.earshop-contact {
+	display: grid;
+	grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+	grid-template-areas: "info form" "map form";
+	grid-template-rows: auto 1fr;
+	gap: 20px;
+	max-width: 1100px;
+	margin: 0 auto;
+}
+.earshop-contact .es-contact-grid { display: contents; }
+.earshop-contact .es-contact-info { grid-area: info; }
+.earshop-contact .es-contact-form { grid-area: form; display: flex; flex-direction: column; }
+.earshop-contact .es-contact-form .wpcf7 { flex: 1; }
+.earshop-contact .es-map {
+	grid-area: map;
+	display: flex;
+	flex-direction: column;
+	max-width: none;
+	margin: 0;
+	padding: 18px 20px 20px;
+	box-shadow: 0 2px 12px rgba(0, 0, 0, .05);
+}
+.earshop-contact .es-map-head .es-btn-outline { display: none; } /* trùng nút "Chỉ đường đến cửa hàng" ở khung thông tin */
+.earshop-contact .es-map iframe { flex: 1; min-height: 260px; height: 100%; }
+@media (max-width: 860px) {
+	.earshop-contact { grid-template-columns: minmax(0, 1fr); grid-template-areas: "info" "form" "map"; grid-template-rows: auto; }
+	.earshop-contact .es-map iframe { min-height: 300px; }
+}
+
+/* ======================= Nút "Thêm vào giỏ" (AJAX) ======================= */
+.es-buy-row { display: flex; gap: 8px; align-items: stretch; width: 100%; margin-top: auto; }
+.woocommerce ul.products li.product .es-buy-row .button { flex: 1 1 auto; width: auto !important; min-width: 0; }
+.es-add-cart {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	flex: 0 0 auto;
+	margin: 0 !important;
+	padding: 0 12px !important;
+	min-width: 44px;
+	min-height: 40px;
+	font: inherit;
+	font-weight: 700;
+	color: var(--es-orange) !important;
+	background: #fff !important;
+	border: 1.5px solid var(--es-orange) !important;
+	border-radius: 10px !important;
+	box-shadow: none !important;
+	cursor: pointer;
+	transition: background .2s, color .2s, opacity .2s;
+}
+.es-add-cart:hover:not(:disabled) { background: #FFF1DE !important; }
+.es-add-cart:focus-visible { outline: 2px solid #3B0D11; outline-offset: 2px; }
+.es-add-cart svg { flex: none; }
+.es-add-cart:disabled { color: #9A9A9A !important; border-color: #D5D5D5 !important; background: #F5F5F5 !important; cursor: not-allowed; }
+.es-add-cart.is-loading { pointer-events: none; opacity: .7; }
+.es-add-cart.is-loading svg { animation: es-cart-pulse .8s ease-in-out infinite; }
+.es-add-cart.is-added { color: #fff !important; background: var(--es-orange) !important; }
+@keyframes es-cart-pulse { 50% { transform: scale(.82); } }
+
+/* Trang chi tiết: [SL][Thêm vào giỏ][MUA NGAY] */
+.single-product div.product form.cart .es-add-cart--full { height: 52px; padding: 0 18px !important; font-size: 15px; white-space: nowrap; }
+
+/* Khung "Sản phẩm mới": nút giỏ tròn ở góc ảnh */
+.es-new-strip .product_list_widget li .es-add-cart {
+	position: absolute;
+	top: 20px;
+	right: 20px;
+	z-index: 2;
+	min-width: 0;
+	min-height: 0;
+	width: 38px;
+	height: 38px;
+	padding: 0 !important;
+	border-radius: 50% !important;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, .12) !important;
+}
+
+/* Số trên biểu tượng giỏ hàng nảy nhẹ khi thêm */
+#masthead .product-cart .cart-count.es-bump { animation: es-bump .45s ease; }
+@keyframes es-bump { 40% { transform: scale(1.35); } }
+
+/* Thông báo góc dưới */
+.es-cart-toast {
+	position: fixed;
+	left: 50%;
+	bottom: 24px;
+	z-index: 99999;
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	max-width: min(92vw, 460px);
+	padding: 12px 14px 12px 18px;
+	border-radius: 14px;
+	background: #1B1B1B;
+	color: #fff;
+	font-family: "Be Vietnam Pro", Arial, sans-serif;
+	font-size: 14px;
+	line-height: 1.45;
+	box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
+	opacity: 0;
+	visibility: hidden;
+	transform: translate(-50%, 16px);
+	transition: opacity .25s, transform .25s, visibility .25s;
+}
+.es-cart-toast.is-show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.es-cart-toast.is-ok { border-left: 4px solid #2FB463; }
+.es-cart-toast.is-error { border-left: 4px solid #E8492C; }
+.es-cart-toast p { margin: 0; flex: 1; }
+.es-cart-toast a { flex: none; color: #FFB48F !important; font-weight: 700; text-decoration: none !important; white-space: nowrap; }
+.es-cart-toast a:hover { text-decoration: underline !important; }
+.es-cart-toast__close { flex: none; padding: 0 4px !important; border: 0 !important; background: none !important; color: #bbb !important; font-size: 22px; line-height: 1; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) {
+	.es-cart-toast { transition: none; }
+	.es-add-cart.is-loading svg, #masthead .product-cart .cart-count.es-bump { animation: none; }
+}
+@media (max-width: 600px) {
+	.single-product div.product form.cart { flex-wrap: wrap; }
+	.single-product div.product form.cart .es-add-cart--full { flex: 1 1 auto; }
+	.single-product div.product form.cart .single_add_to_cart_button { flex: 1 1 100%; }
+	.es-buy-row { gap: 6px; }
+	.es-add-cart--icon { min-width: 40px; padding: 0 8px !important; }
+	.es-cart-toast { bottom: 16px; }
+}
+.single-product div.product form.cart .quantity { order: 1; }
+.single-product div.product form.cart .es-add-cart--full { order: 2; }
+.single-product div.product form.cart .single_add_to_cart_button { order: 3; }
+/* Nút giỏ ở khung Sản phẩm mới: góc dưới bên phải ảnh (không đè biểu tượng thông số ở góc trên) */
+.es-new-strip .product_list_widget li { container-type: inline-size; }
+@supports (top: 1cqw) {
+	.es-new-strip .product_list_widget li .es-add-cart { top: calc(100cqw - 60px); right: 22px; }
+	@media (max-width: 767px) { .es-new-strip .product_list_widget li .es-add-cart { top: calc(100cqw - 54px); right: 16px; width: 34px; height: 34px; } }
+}
+/* Khung Sản phẩm mới: nút "Thêm vào giỏ" nằm ngang dưới giá (ghi đè vị trí góc ảnh ở trên) */
+.es-new-strip .product_list_widget li .es-add-cart,
+.es-new-strip .product_list_widget li .es-add-cart--full {
+	position: static !important;
+	order: 3;
+	flex: 0 0 100%;
+	width: 100% !important;
+	height: 38px !important;
+	margin-top: 10px !important;
+	border-radius: 10px !important;
+	box-shadow: none !important;
+	font-size: 13.5px;
+}
+.es-cart-toast { width: max-content; }
+@media (max-width: 600px) {
+	.es-cart-toast { left: 12px; right: 12px; width: auto; max-width: none; transform: translateY(16px); }
+	.es-cart-toast.is-show { transform: none; }
+}
+
+/* Khung "Sản phẩm mới": hàng [Mua ngay][giỏ] giống thẻ ở lưới sản phẩm */
+.es-new-strip .product_list_widget li .es-buy-row { order: 3; flex: 0 0 100%; margin-top: 10px; }
+.es-new-strip .es-buy-now {
+	flex: 1 1 auto;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 0;
+	padding: 10px 12px;
+	font-size: 15px;
+	font-weight: 700;
+	line-height: 1.2;
+	color: #fff !important;
+	background: var(--es-orange);
+	border-radius: 10px;
+	text-decoration: none !important;
+	transition: background .2s;
+}
+.es-new-strip .es-buy-now:hover { background: var(--es-orange-dark); }
+.es-new-strip .product_list_widget li .es-buy-row .es-add-cart {
+	position: static !important;
+	flex: 0 0 auto;
+	width: auto !important;
+	height: auto !important;
+	min-width: 44px;
+	min-height: 40px;
+	margin: 0 !important;
+	padding: 0 12px !important;
+	border-radius: 10px !important;
+	box-shadow: none !important;
+}
+
+/* Tiêu đề trên ảnh nền các trang: dùng phông Be Vietnam Pro (phông Syne của theme thiếu dấu tiếng Việt) */
+.box-image .page-header h1,
+.box-image .page-header h2 {
+	font-family: "Be Vietnam Pro", Arial, sans-serif !important;
+	font-weight: 700 !important;
+	letter-spacing: 0 !important;
+	line-height: 1.35 !important;
+}
+.es-new-strip .product_list_widget li .es-buy-now { display: flex !important; text-align: center; }
+
+/* ======================= Nút giỏ đầu trang: chỉ biểu tượng + số (chữ "Giỏ hàng" nằm trong menu) ======================= */
+#masthead .product-cart > a {
+	width: 48px;
+	padding: 0 !important;
+	justify-content: center;
+	gap: 0 !important;
+}
+#masthead .product-cart > a i { font-size: 21px; }
+#masthead .product-cart .es-head-label {
+	position: absolute !important;
+	width: 1px; height: 1px;
+	margin: -1px; padding: 0;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+	border: 0;
+}
+#masthead .product-cart .cart-count { pointer-events: none; }
+/* Điện thoại: một hàng [ô tìm kiếm][giỏ][tài khoản] gọn như các app mua sắm */
+@media (max-width: 767px) {
+	#masthead .header-details { flex-wrap: nowrap !important; gap: 8px; }
+	#masthead .header-product-search { flex: 1 1 auto !important; min-width: 0; }
+	#masthead .product-cart,
+	#masthead .es-head-login { flex: 0 0 44px !important; }
+	#masthead .product-cart > a,
+	#masthead .es-head-login > a { width: 44px !important; height: 44px !important; padding: 0 !important; justify-content: center; gap: 0 !important; }
+	#masthead .es-head-login .es-head-label {
+		position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0;
+		overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+	}
+	#masthead.es-stuck .es-head-login { display: none !important; }
+}
+
+/* Widget "Tìm kiếm" ở đầu trang: lớp bọc của widget giãn hết chỗ của ô tìm kiếm cũ */
+#masthead .header-product-search .es-header-search-widget {
+	display: block;
+	width: 100%;
+	margin: 0 !important;
+	padding: 0 !important;
+	background: none !important;
+	border: 0 !important;
+	box-shadow: none !important;
+}
+#masthead .header-product-search .es-header-search-widget form { width: 100%; }
+
+/* ======================= Flash Sale (trang chủ) ======================= */
+.es-flash {
+	position: relative;
+	padding: 0 0 20px;
+	margin-left: -20px;
+	margin-right: -20px;
+	border-radius: 20px;
+	background: #FFF1DE;
+	overflow: hidden;
+}
+.es-flash-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px 20px;
+	flex-wrap: wrap;
+	padding: 16px 20px;
+	margin-bottom: 18px;
+	background: linear-gradient(100deg, #D7261E 0%, #E8492C 45%, #FF8A3D 100%);
+	color: #fff;
+}
+.es-flash-title { display: flex; align-items: center; gap: 12px 22px; flex-wrap: wrap; }
+.es-flash-title h2 {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0 !important;
+	padding: 0 !important;
+	font-family: "Be Vietnam Pro", Arial, sans-serif !important;
+	font-size: 26px !important;
+	font-weight: 800 !important;
+	font-style: italic;
+	letter-spacing: .02em;
+	line-height: 1 !important;
+	color: #fff !important;
+	text-transform: uppercase;
+}
+.es-flash-title h2::after { display: none !important; }
+.es-flash-bolt { display: inline-block; font-style: normal; font-size: 24px; animation: es-bolt 1.6s ease-in-out infinite; }
+@keyframes es-bolt { 0%, 100% { transform: none; } 50% { transform: scale(1.18) rotate(-8deg); } }
+.es-flash-timer { display: flex; align-items: center; gap: 6px; font-weight: 700; }
+.es-flash-label { margin-right: 4px; font-size: 14px; font-weight: 600; color: #FFE7D6; }
+.es-flash-timer .es-cd {
+	min-width: 36px;
+	padding: 5px 0;
+	border-radius: 8px;
+	background: #1B1B1B;
+	color: #fff;
+	font-size: 17px;
+	font-weight: 800;
+	font-variant-numeric: tabular-nums;
+	text-align: center;
+	line-height: 1.2;
+}
+.es-flash-timer b { color: #fff; font-size: 17px; }
+.es-flash-tools { display: flex; align-items: center; gap: 8px; }
+.es-flash-more { margin-right: 6px; color: #fff !important; font-weight: 700; text-decoration: none !important; white-space: nowrap; }
+.es-flash-more:hover { text-decoration: underline !important; }
+.es-flash-nav {
+	width: 36px; height: 36px; padding: 0 !important;
+	display: inline-flex; align-items: center; justify-content: center;
+	border: 0 !important; border-radius: 50%;
+	background: rgba(255, 255, 255, .95) !important; color: var(--es-text) !important;
+	font-size: 22px; line-height: 1; cursor: pointer;
+}
+.es-flash-nav:hover { background: #fff !important; color: var(--es-orange) !important; }
+.es-flash-nav:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.es-flash-viewport { overflow: hidden; padding: 4px 20px 6px; margin: -4px 0 -6px; }
+.es-flash-viewport .woocommerce { margin: 0; }
+.es-flash ul.products {
+	display: flex !important;
+	flex-wrap: nowrap !important;
+	gap: 16px !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	transition: transform .6s cubic-bezier(.22, .61, .36, 1);
+	will-change: transform;
+}
+.es-flash ul.products::before, .es-flash ul.products::after { display: none !important; }
+.woocommerce .es-flash ul.products li.product,
+.es-flash ul.products li.product {
+	flex: 0 0 calc((100% - 64px) / 5) !important;
+	width: auto !important;
+	max-width: none !important;
+	margin: 0 !important;
+	float: none !important;
+}
+@media (prefers-reduced-motion: reduce) { .es-flash ul.products { transition: none; } .es-flash-bolt { animation: none; } }
+@media (max-width: 1340px) { .es-flash { margin-left: 0; margin-right: 0; } }
+@media (max-width: 1199px) {
+	.woocommerce .es-flash ul.products li.product, .es-flash ul.products li.product { flex-basis: calc((100% - 48px) / 4) !important; }
+}
+@media (max-width: 991px) {
+	.woocommerce .es-flash ul.products li.product, .es-flash ul.products li.product { flex-basis: calc((100% - 32px) / 3) !important; }
+}
+@media (max-width: 600px) {
+	.es-flash-head { padding: 12px 14px; margin-bottom: 14px; }
+	.es-flash-title h2 { font-size: 21px !important; }
+	.es-flash-label { font-size: 13px; }
+	.es-flash-timer .es-cd { min-width: 30px; font-size: 15px; }
+	.es-flash-nav { display: none; }
+	.es-flash-viewport { padding: 4px 12px 6px; }
+	.es-flash ul.products { gap: 10px !important; }
+	.woocommerce .es-flash ul.products li.product, .es-flash ul.products li.product { flex-basis: calc((100% - 10px) / 2) !important; }
+}
+
+/* ======================= Yêu thích (tim) ======================= */
+.es-wish {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	margin: 0;
+	padding: 0 !important;
+	font: inherit;
+	color: #8A8A8A !important;
+	background: #fff !important;
+	border: 0 !important;
+	cursor: pointer;
+	transition: color .15s, background .15s, transform .15s;
+}
+.es-wish svg { transition: fill .15s; }
+.es-wish:hover { color: #E8492C !important; }
+.es-wish.is-on { color: #E8492C !important; }
+.es-wish.is-on svg { fill: currentColor; }
+.es-wish:focus-visible { outline: 2px solid #3B0D11; outline-offset: 2px; }
+.es-wish.es-pop { animation: es-pop .35s ease; }
+@keyframes es-pop { 40% { transform: scale(1.3); } }
+/* Trên thẻ sản phẩm: nút tròn nhỏ ở góc trên bên phải thẻ */
+.es-wish--icon {
+	position: absolute !important;
+	top: 8px;
+	right: 8px;
+	z-index: 3;
+	width: 32px;
+	height: 32px;
+	border-radius: 50% !important;
+	box-shadow: 0 1px 6px rgba(0, 0, 0, .15) !important;
+}
+/* Trang chi tiết: nút viền dưới tên sản phẩm */
+.es-wish-row { margin: -4px 0 14px; }
+.es-wish--full {
+	padding: 7px 14px !important;
+	border: 1px solid #E3E3E3 !important;
+	border-radius: 999px !important;
+	font-size: 14px;
+	font-weight: 600;
+}
+.es-wish--full.is-on { border-color: #F5B5A8 !important; background: #FFF1EC !important; }
+/* Đầu trang: biểu tượng tim kèm số, cùng kiểu nút giỏ hàng */
+#masthead .es-head-wish { position: relative; flex: 0 0 auto; margin: 0 !important; }
+#masthead .es-head-wish > a {
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	width: 48px;
+	height: 44px;
+	color: #fff !important;
+	background: var(--es-orange);
+	border-radius: 12px;
+	transition: background .15s ease;
+}
+#masthead .es-head-wish > a:hover { background: var(--es-orange-dark); }
+#masthead .es-head-wish .es-wish-count {
+	position: absolute;
+	top: -6px;
+	right: -6px;
+	min-width: 20px;
+	height: 20px;
+	padding: 0 4px;
+	box-sizing: border-box;
+	border: 2px solid #fff;
+	border-radius: 999px;
+	background: #D7261E;
+	color: #fff;
+	font-size: 11px;
+	font-weight: 700;
+	line-height: 16px;
+	text-align: center;
+}
+#masthead .es-head-wish .es-wish-count[hidden] { display: none; }
+@media (max-width: 767px) {
+	#masthead .es-head-wish { flex: 0 0 44px !important; }
+	#masthead .es-head-wish > a { width: 44px !important; height: 44px !important; }
+	#masthead.es-stuck .es-head-wish { display: none !important; }
+}
+/* Trang Yêu thích */
+.es-wishlist { min-height: 220px; }
+.es-wishlist-msg { color: var(--es-muted); text-align: center; padding: 40px 0; }
+.es-wishlist-summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 18px; font-weight: 700; color: var(--es-text); }
+.es-wishlist-clear { padding: 7px 14px !important; border: 1px solid #E3E3E3 !important; border-radius: 999px !important; background: #fff !important; color: var(--es-muted) !important; font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+.es-wishlist-clear:hover { color: #D7261E !important; border-color: #F5B5A8 !important; }
+.es-wishlist .woocommerce ul.products li.product.is-leaving { opacity: 0; transform: scale(.96); transition: opacity .25s, transform .25s; }
+.es-wishlist-empty { max-width: 460px; margin: 20px auto; padding: 36px 24px; text-align: center; background: #fff; border: 1px solid var(--es-line); border-radius: 18px; }
+.es-wishlist-empty__icon { display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; margin-bottom: 10px; border-radius: 50%; background: #FFF1DE; color: #E8492C; font-size: 32px; }
+.es-wishlist-empty h2 { margin: 0 0 8px !important; font-size: 20px !important; font-weight: 800 !important; color: var(--es-text) !important; border: 0 !important; padding: 0 !important; }
+.es-wishlist-empty p { margin: 0 0 18px; color: var(--es-muted); line-height: 1.55; }
+.es-btn-solid { display: inline-block; padding: 11px 22px; border-radius: 12px; background: #E8492C; color: #fff !important; font-weight: 700; text-decoration: none !important; }
+.es-btn-solid:hover { background: var(--es-orange-dark); }
+@media (prefers-reduced-motion: reduce) { .es-wish.es-pop { animation: none; } }
+.es-wish--full, .es-wishlist-clear { text-transform: none !important; letter-spacing: 0 !important; }
+.es-wishlist, .es-wishlist .woocommerce-loop-product__title, .es-wishlist .price { font-family: "Be Vietnam Pro", Arial, sans-serif !important; }
+/* Mục "Yêu thích" trong menu chỉ hiện trên điện thoại (máy tính đã có biểu tượng tim ở đầu trang) */
+@media (min-width: 481px) { #masthead .menu-item.es-menu-wish { display: none !important; } }
+@media (max-width: 480px) { #masthead .es-head-wish { display: none !important; } }
+
+/* ======================= Trang chủ – "Tìm kiếm hàng đầu" (5 sản phẩm, 1 hàng gọn) ======================= */
+/* ≥1200px: 5 cột. 992–1199px: 4 cột, hiện 4. 768–991px: 3 cột, hiện 3. ≤767px: 2 cột, hiện 4 (2 hàng). */
+@media (min-width: 992px) and (max-width: 1199px) {
+	.es-hot ul.products li.product:nth-child(n+5) { display: none !important; }
+}
+@media (min-width: 768px) and (max-width: 991px) {
+	.es-hot .woocommerce ul.products li.product { width: calc((100% - 32px) / 3) !important; }
+	.es-hot ul.products li.product:nth-child(n+4) { display: none !important; }
+}
+@media (max-width: 767px) {
+	.es-hot ul.products li.product:nth-child(n+5) { display: none !important; }
+}
+
+/* ======================= Nút "Danh mục" + menu xổ xuống (kiểu CellphoneS) ======================= */
+.es-catmenu { grid-area: cat; position: relative; align-self: center; font-family: "Be Vietnam Pro", Arial, sans-serif; }
+.es-catmenu[hidden] { display: none !important; }
+.es-catmenu__btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	height: 44px;
+	padding: 0 14px !important;
+	border: 0 !important;
+	border-radius: 12px !important;
+	background: var(--es-orange) !important;
+	color: #fff !important;
+	font: inherit;
+	font-size: 15px;
+	font-weight: 600;
+	text-transform: none !important;
+	white-space: nowrap;
+	cursor: pointer;
+	transition: background .15s ease;
+}
+.es-catmenu__btn:hover, .es-catmenu.is-open .es-catmenu__btn { background: var(--es-orange-dark) !important; }
+.es-catmenu__btn:focus-visible { outline: 2px solid #3B0D11; outline-offset: 2px; }
+.es-catmenu__caret { display: inline-flex; transition: transform .2s ease; }
+.es-catmenu__caret svg { width: 16px; height: 16px; }
+.es-catmenu.is-open .es-catmenu__caret { transform: rotate(180deg); }
+.es-catmenu__panel {
+	position: absolute;
+	top: calc(100% + 10px);
+	left: 0;
+	z-index: 1001;
+	width: 290px;
+	padding: 8px;
+	box-sizing: border-box;
+	background: #fff;
+	border-radius: 14px;
+	box-shadow: 0 14px 36px rgba(0, 0, 0, .18);
+	text-align: left;
+	animation: es-cat-in .16s ease-out;
+}
+.es-catmenu__panel[hidden] { display: none; }
+@keyframes es-cat-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.es-catmenu__list, .es-catmenu__sub ul { list-style: none !important; margin: 0 !important; padding: 0 !important; }
+.es-catmenu__item { margin: 0 !important; }
+.es-catmenu__link {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 11px 12px;
+	border-radius: 10px;
+	color: var(--es-text) !important;
+	font-size: 15px;
+	font-weight: 600;
+	text-decoration: none !important;
+	transition: background .12s, color .12s;
+}
+.es-catmenu__icon { display: inline-flex; color: var(--es-orange); }
+.es-catmenu__text { flex: 1; }
+.es-catmenu__chev { display: inline-flex; color: #9A9A9A; transition: transform .2s; }
+.es-catmenu__chev svg { width: 18px; height: 18px; }
+.es-catmenu__link:hover, .es-catmenu__item.is-active > .es-catmenu__link { background: #FFF1DE; color: var(--es-orange) !important; }
+.es-catmenu__link:focus-visible { outline: 2px solid #3B0D11; outline-offset: -2px; }
+/* Bảng con */
+.es-catmenu__sub { display: none; }
+.es-catmenu__item.is-active > .es-catmenu__sub { display: block; }
+.es-catmenu__subtitle { margin: 0 0 10px !important; font-size: 12.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--es-muted); }
+.es-catmenu__sub a { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 10px; color: var(--es-text) !important; text-decoration: none !important; }
+.es-catmenu__sub a:hover { background: #FFF1DE; color: var(--es-orange) !important; }
+.es-catmenu__sub img { width: 44px !important; height: 44px !important; object-fit: contain; border-radius: 10px; background: #fff; flex: none; }
+.es-catmenu__sub span { display: flex; flex-direction: column; line-height: 1.35; }
+.es-catmenu__sub b { font-size: 14.5px; font-weight: 600; }
+.es-catmenu__sub small { font-size: 12.5px; color: var(--es-muted); }
+.es-catmenu__sub--logos ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.es-catmenu__sub--logos a { flex-direction: column; justify-content: center; gap: 6px; padding: 10px 6px; border: 1px solid #EFEFEF; text-align: center; min-height: 64px; }
+.es-catmenu__sub--logos img.es-catmenu__logo { width: 100% !important; height: 26px !important; border-radius: 0; }
+.es-catmenu__sub--logos b { font-size: 12px; font-weight: 600; color: var(--es-muted); }
+/* Lớp mờ phía sau menu */
+.es-catmenu-overlay { position: fixed; inset: 0; z-index: 998; background: rgba(17, 17, 17, .45); animation: es-fade .16s ease-out; }
+.es-catmenu-overlay[hidden] { display: none; }
+@keyframes es-fade { from { opacity: 0; } }
+body.es-cat-open #masthead { position: relative; z-index: 999; }
+
+/* Máy tính (≥1200px): [logo][Danh mục][tìm kiếm + nút], bảng con mở sang phải */
+@media (min-width: 1200px) {
+	#masthead .header-bg { grid-template-columns: auto auto minmax(0, 1fr) !important; grid-template-areas: "logo cat details" "nav nav nav" !important; }
+	#masthead.es-stuck .header-bg { grid-template-columns: auto auto minmax(0, 1fr) !important; grid-template-areas: "logo cat details" !important; }
+	.es-catmenu__sub {
+		position: absolute;
+		top: 0;
+		left: calc(100% + 8px);
+		width: 340px;
+		min-height: 100%;
+		padding: 14px;
+		box-sizing: border-box;
+		background: #fff;
+		border-radius: 14px;
+		box-shadow: 0 14px 36px rgba(0, 0, 0, .18);
+	}
+}
+/* Máy tính bảng / điện thoại: [logo][☰][Danh mục] ở hàng trên, bảng con xổ ngay dưới mục */
+@media (max-width: 1199px) {
+	#masthead .header-bg { grid-template-columns: auto minmax(0, 1fr) auto !important; grid-template-areas: "logo nav cat" "details details details" !important; column-gap: 10px !important; }
+	.es-catmenu { justify-self: end; }
+	.es-catmenu__panel { left: auto; right: 0; width: min(340px, calc(100vw - 24px)); max-height: calc(100vh - 160px); overflow-y: auto; }
+	.es-catmenu__sub { padding: 4px 4px 8px 16px; }
+	.es-catmenu__item.is-active .es-catmenu__chev { transform: rotate(90deg); }
+	.es-catmenu__subtitle { display: none; }
+}
+@media (min-width: 768px) and (max-width: 1199px) {
+	#masthead.es-stuck .header-bg { grid-template-columns: auto minmax(0, 1fr) auto !important; grid-template-areas: "logo details cat" !important; }
+}
+@media (max-width: 767px) {
+	#masthead.es-stuck .es-catmenu { display: none !important; }
+}
+@media (max-width: 480px) {
+	.es-catmenu__btn { width: 44px; padding: 0 !important; justify-content: center; }
+	.es-catmenu__label, .es-catmenu__caret { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) { .es-catmenu__panel, .es-catmenu-overlay { animation: none; } }
+/* Ô "Tất cả 11 hãng" ở cuối lưới thương hiệu */
+.es-catmenu__sub--logos li.is-all a { border-style: dashed; border-color: #F2C9B5; background: #FFF8F2; }
+.es-catmenu__sub--logos li.is-all b { color: var(--es-orange); font-weight: 700; }
+.es-catmenu__all { display: inline-flex; height: 26px; align-items: center; color: var(--es-orange); }
+.es-catmenu__all svg { width: 22px; height: 22px; }
